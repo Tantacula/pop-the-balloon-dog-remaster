@@ -41,7 +41,7 @@
   <input id="file" type="file" accept=".poplvl" hidden>
   <button id="load" data-label="open" data-hint="open"><svg><use href="#open"/></svg><span data-text="open"></span></button>
   <button id="save" data-label="download" data-hint="downloadTip"><svg><use href="#down"/></svg><span data-text="download"></span></button>
-  <button id="test" data-hint="playTip"><svg><use href="#triangle"/></svg><span data-text="play"></span></button>
+  <button id="test" data-label="play" data-hint="playTip"><svg><use href="#triangle"/></svg><span data-text="play"></span></button>
  </div>
  <label class="language">
   <svg aria-hidden="true"><use href="#globe"/></svg>
@@ -65,14 +65,14 @@
  </aside>
  <section>
   <nav data-label="toolbar">
-   <div><button id="blank"><svg><use href="#plus"/></svg><span data-text="newLevel"></span></button>
+   <div><button id="blank" data-label="newLevel"><svg><use href="#plus"/></svg><span data-text="newLevel"></span></button>
    <select id="template" data-label="openTemplate"><option value="" data-text="templates"></option><option value="demo" data-text="demo"></option><optgroup id="originals"></optgroup></select></div>
    <div><button id="undo" data-label="undo" data-hint="undoTip"><svg><use href="#undoArrow"/></svg></button>
    <button id="redo" data-label="redo" data-hint="redoTip"><svg><use href="#undoArrow"/></svg></button></div>
    <div><button data-tool="erase" id="erase"><svg><use href="#rubber"/></svg><span></span></button>
    <button data-tool="pan" id="pan"><svg><use href="#hand"/></svg><span></span></button></div>
    <div class="placement"><button data-tool="move" id="moveAll" aria-keyshortcuts="Control+A"><svg><use href="#move"/></svg><span></span></button>
-   <button id="center" data-hint="centerTip"><svg><use href="#target"/></svg><span data-text="center"></span></button></div>
+   <button id="center" data-label="center" data-hint="centerTip"><svg><use href="#target"/></svg><span data-text="center"></span></button></div>
    <div class="zoom"><button id="out" data-hint="zoomOut" data-label="zoomOut"><svg><use href="#minus"/></svg></button>
     <output id="scale"></output><button id="in" data-hint="zoomIn" data-label="zoomIn"><svg><use href="#plus"/></svg></button>
     <button id="frame" data-label="fit" data-hint="fitTip"><svg><use href="#fit"/></svg></button>

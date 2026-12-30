@@ -46,6 +46,7 @@ node wide-src/web_browser.cjs models default
 node wide-src/web_browser.cjs compare default
 node wide-src/web_browser.cjs jump default
 node wide-src/web_browser.cjs controls default
+node wide-src/web_browser.cjs mobile default
 node wide-src/web_browser.cjs routes default
 node wide-src/web_browser.cjs progress default
 node wide-src/web_browser.cjs

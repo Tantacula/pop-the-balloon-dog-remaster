@@ -6,8 +6,9 @@ HTML folder. Audio starts after the first click or keypress.
 
 Main menu
 
-Click a menu entry or its balloon. You can also press Tab to highlight
-an entry and Enter to select it.
+Tap or click a menu entry or its balloon. You can also press Tab to
+highlight an entry and Enter to select it. On phones, Continue shows
+the highest level you have unlocked. Choose Credits to see the team.
 
 Play Pop!                    Start at level 1
 Jump to your highest level   Go to the furthest level you have unlocked

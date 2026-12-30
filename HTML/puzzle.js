@@ -688,16 +688,22 @@ function menuLayout(entries){
         element,action:element.dataset.menu,x:124,y:i===0?86:firstRow+(i-1)*rowHeight,height:rowHeight
     }));
 }
-function drawMenuModels(scene,elapsed,buttons,choosing){
-    const t=ease(clamp(elapsed/.34));
-    scene.draw(451,0,0,0,{center:true,scale:[1.18-.18*t,1.18-.18*t,1]});
+function drawMenuFrame(scene,view,pulse=1){
+    const s=(view?.scale??1)*pulse;
+    const wide=view?.columns?1.15:view?.portrait?1.11:1;
+    scene.draw(451,0,0,0,{center:true,scale:[wide*s,s,s],
+        matrix:view?.portrait?axisAngle(0,0,1,Math.PI/2):undefined});
+}
+function drawMenuModels(scene,elapsed,buttons,choosing,view){
+    drawMenuFrame(scene,view,1.18-.18*ease(clamp(elapsed/.34)));
+    const s=view?.scale??1;
     for(const {element,action,x,y} of buttons){
         const big=action==='play',focus=element.matches?.(':hover,:focus-visible');
-        const size=(big?1:.79)*(focus&&!choosing?1.09:1);
+        const size=(big||view?.columns||view?.portrait?1:.79)*(focus&&!choosing?1.09:1)*s;
         if(choosing&&action!==choosing.action){
             if(!choosing.drawn||choosing.time<FRAME)
-                scene.draw(clips.menu.f1_2.frames[0],x-320,y-240,30,{center:true,scale:[size,size,size]});
-        }else scene.draw(big?378:379,x-320,y-240,30,{center:true,scale:[size,size,size]});
+                scene.draw(clips.menu.f1_2.frames[0],(x-320)*s,(y-240)*s,30,{center:true,scale:[size,size,size]});
+        }else scene.draw(big?378:379,(x-320)*s,(y-240)*s,30,{center:true,scale:[size,size,size]});
     }
 }
 function makeTransition(scene,number){

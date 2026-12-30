@@ -111,7 +111,7 @@ footer{min-height:44px;font-size:13px;border-top:1px solid var(--stroke);color:v
  #language{height:30px;font-size:12px;padding:0 3px 0 27px}.language svg{width:15px;left:7px}
 }
 @media(min-width:500px) and (max-width:760px){#load span,#save span{display:inline}}
-@media(max-width:359px){#test svg{display:none}}
+@media(max-width:389px){#test svg{display:none}}
 @media(max-width:620px){
  nav{padding:4px 6px;justify-content:space-between}nav button,nav select{font-size:12px;padding:0 4px;height:28px}
  nav select{max-width:99px}.zoom{margin-left:0}#frame{margin:0}nav button svg{width:16px}
@@ -121,4 +121,48 @@ footer{min-height:44px;font-size:13px;border-top:1px solid var(--stroke);color:v
 }
 @media(max-width:359px){
  #filename span{display:none}nav button{padding:0 2px}nav select{max-width:91px}
+}
+/* On a landscape phone keep the board beside the tools, even with the
+   browser bars visible. The palette scrolls independently on short screens. */
+@media(orientation:landscape) and (max-height:540px){
+ :root{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+ header{padding:4px 6px;gap:5px;flex-wrap:nowrap}
+ h1 a{font-size:25px}
+ #filename{flex:1;padding:0 6px;height:36px}
+ #title{font-size:16px}
+ #filename span,#load span,#save span,#tip,aside h2,#counts,#coords,#scale{display:none}
+ .language{order:2}
+ .actions,.soundtrack{flex:none;gap:3px}
+ .actions button,#listenTrack,#language,#track{height:36px;font-size:12px}
+ .actions button,#listenTrack{min-width:36px;padding:0 6px!important}
+ #track,#language{width:102px;padding:0 2px 0 25px}
+ .language svg,.soundtrack label svg{left:6px;width:15px}
+ main{display:grid;grid-template-columns:clamp(198px,33vw,245px) minmax(0,1fr)}
+ aside{padding:5px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:start;gap:4px;overscroll-behavior:contain}
+ .palette{display:contents}
+ aside button[data-tool],#guideButton{width:100%;height:clamp(43px,15vh,60px);padding:2px 0;font:10px/1.1 "Segoe UI",sans-serif;flex-direction:column;gap:2px;white-space:normal;overflow-wrap:anywhere}
+ .palette canvas{width:clamp(24px,8vh,34px);height:clamp(24px,8vh,34px)}
+ #directions{grid-column:1/-1;order:3;display:flex;width:100%;gap:4px}
+ #directions button{flex:1;height:36px;padding:0}
+ #guideButton{margin:0}#guideButton span{display:none}
+ nav{padding:3px 4px;gap:2px;justify-content:space-between}
+ nav button,nav select{height:34px;min-width:32px;font-size:12px;padding:0 3px}
+ nav select{max-width:100px}
+ #blank svg,#moveAll svg,#center svg{display:block}
+ #blank span,#moveAll span,#center span{display:none}
+ .placement,.zoom{order:0;flex:none;gap:0;margin:0}
+ #frame{margin:0}
+ footer{padding:3px 8px;min-height:24px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:540px) and (max-width:620px){
+ #test span{display:none}
+ #test svg{display:block}
+ #language{width:50px}
+ #track{width:90px}
+ main{grid-template-columns:190px minmax(0,1fr)}
+ aside{padding-inline:3px;column-gap:2px}
+ aside button[data-tool]{font-size:9px;letter-spacing:-.15px}
+ nav{gap:1px;padding-inline:2px}
+ nav button{min-width:28px}
+ nav select{max-width:86px}
 }

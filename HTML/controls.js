@@ -2,14 +2,14 @@
 // Project the four legal steps, including gaps. Work in CSS pixels so
 // changing the WebGL render resolution never changes what a tap means.
 function jumpTargets(scene,game){
-    const scale=innerWidth*scene.zoom/scene.w;
+    const scale=scene.width*scene.zoom/scene.w;
     const [x,y]=['jump','launch','transport'].includes(game.state)?game.target:[game.x,game.y];
     const [cx,cy]=game.camera;
     const entry=game.state==='enter'?Math.max(0,ENTRY-1-game.time/FRAME)*10*scene.lift:0;
     const project=(u,v)=>{
         const tile=game.tiles.get(key(u,v));
         const [px,py,z]=scene.project(...boardPoint(u-cx,v-cy,tileHeight(tile)));
-        return {x:innerWidth/2+px*scale,y:innerHeight/2+(py-(tile===game.tile?0:entry))*scale,
+        return {x:scene.width/2+px*scale,y:scene.height/2+(py-(tile===game.tile?0:entry))*scale,
             z,solid:!!tile&&!tile.popped};
     };
     const origin=project(x,y);

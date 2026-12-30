@@ -41,19 +41,52 @@ function previewBark(){
 }
 function drawMixer(){
     scene.begin();
-    scene.draw(451,0,0,0,{center:true});
-    const bubble=(y,tint)=>scene.draw(379,-193,y-240,30,{center:true,scale:[1.35,1.35,1.35],tint});
+    const {portrait,scale}=menuView;
+    if(portrait)drawMenuFrame(scene,menuView);
+    else scene.draw(451,0,0,0,{center:true});
+    const d=1.35*(portrait?scale:1);
+    const bubble=(y,tint)=>scene.draw(379,portrait?-140*scale:-193,(y-240)*(portrait?scale:1),30,{center:true,scale:[d,d,d],tint});
     const off=[.48,.46,.59];
-    bubble(181,audio.channels.music.on?[.38,1,.36]:off);
-    bubble(277,audio.channels.effects.on?[.38,1,.36]:off);
-    bubble(370,[1,.46,.12]);
+    bubble(portrait?166:181,audio.channels.music.on?[.38,1,.36]:off);
+    bubble(portrait?287:277,audio.channels.effects.on?[.38,1,.36]:off);
+    bubble(portrait?410:370,[1,.46,.12]);
     const age=mixTime-barkedAt;
     const pose=age<8/15?frames(97,8,age*15):frames(315,3,mixTime*12,true);
-    scene.dog(...pose,28,-236,42,.86);
+    if(portrait)scene.dog(...pose,-49*scale,-313*scale,42,.84*scale);
+    else scene.dog(...pose,28,-236,42,.86);
 }
 // Keep the large Play balloon clear of the other rows inside the frame.
 const entries=document.querySelectorAll('#start button');
-const buttons=menuLayout(entries);
+let buttons=menuLayout(entries),menuView;
+// Keep the buttons and the 3D balloons in the same 640 x 480 coordinates.
+// In portrait the original balloon frame turns on its side around the list.
+function fitMenu(){
+    const touch=document.body.classList.contains('touch');
+    const portrait=touch&&scene.h>scene.w;
+    const columns=touch&&scene.w>=740;
+    const scale=portrait?Math.min(scene.w/480,scene.h/720):1;
+    menuView={portrait,columns,scale,touch};
+    $('start').classList.toggle('compact',portrait||columns);
+    $('start').style.transform='scale('+scale+')';
+    $('mixer').classList.toggle('tall',portrait);
+    $('mixer').style.transform='scale('+scale+')';
+    buttons=menuLayout(entries);
+    buttons.forEach((b,i)=>{
+        const {element,action}=b;
+        if(columns){
+            b.x=i===0?214:i%2?66:336;
+            b.y=i===0?98:174+Math.floor((i-1)/2)*66;
+            b.height=66;
+        }else if(portrait){
+            b.x=170;b.y=i===0?-9:61+(i-1)*62;b.height=62;
+        }
+        if(action==='resume')element.textContent=columns||portrait?'Continue · '+highest:'Jump to your highest level';
+        if(action==='credits')element.textContent=columns||portrait?'Credits':'Who made this thing?';
+        element.style.left=(b.x-28)+'px';
+        element.style.top=b.y+'px';
+        element.style.height=(action==='play'&&!portrait&&!columns?51:b.height)+'px';
+    });
+}
 let choosing=null,transition=null;
 function fullscreen(){
     if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
@@ -86,7 +119,8 @@ function selected(){
     }
 }
 function drawMenu(dt){
-    drawMenuModels(scene,elapsed,buttons,choosing);
+    if(menuView.touch!==document.body.classList.contains('touch'))fitMenu();
+    drawMenuModels(scene,elapsed,buttons,choosing,menuView);
     if(choosing){
         if(choosing.drawn)choosing.time+=dt;
         choosing.drawn=true;
@@ -154,6 +188,7 @@ function display(next){
 }
 function menu(){
     game=null;transition=null;display('menu');
+    fitMenu();
     if(audio.track!=='introtag')audio.music('introtag');
 }
 function play(number,keep=false,arrival=false,custom=null){
@@ -222,7 +257,8 @@ function levels(cleared=false){
     const data=mode==='play'?currentLevel():null;
     $('levelTitle').textContent=cleared?'Level complete!':'Choose a level';
     $('fileStatus').className='';
-    $('fileStatus').textContent=data?data.title+' · Drop a .poplvl file here to play.':'Or drop a .poplvl file here to play.';
+    $('fileStatus').textContent=document.body.classList.contains('touch')?(data?.title||''):
+        data?data.title+' · Drop a .poplvl file here to play.':'Or drop a .poplvl file here to play.';
     $('saveLevel').hidden=!data;
     $('saveLevel').onclick=data?()=>LevelFile.download(data.level,data.title):null;
     $('replayLevel').hidden=!game?.custom;
@@ -325,9 +361,8 @@ function bind(){
     addEventListener('click',e=>{
         if(!e.target.closest('button[data-key]'))audio.unlock();
     },true);
-    for(const {element,action,y,height} of buttons){
-        element.style.top=y+'px';
-        if(action!=='play')element.style.height=height+'px';
+    fitMenu();
+    for(const {element,action} of buttons){
         element.onclick=()=>{element.blur();select(action);};
     }
     const screenButton=document.querySelector('[data-menu=screen]');
@@ -382,7 +417,7 @@ function bind(){
     const canvas=$('world');
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fault(new Error("Браузер потерял доступ к WebGL. Обновите страницу."));});
     addEventListener('pointermove',e=>{if(e.clientY<76||e.pointerType==='touch')announce();});
-    addEventListener('resize',()=>{controls.cancel();scene.resize();});
+    addEventListener('resize',()=>{controls.cancel();scene.resize();fitMenu();});
     document.addEventListener('visibilitychange',()=>{
         previous=gameTime=0;releaseJump();
         if(audio.ctx)(document.hidden?audio.ctx.suspend():audio.ctx.resume());

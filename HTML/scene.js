@@ -430,9 +430,11 @@ class Scene {
         g.vertexAttribPointer(5,3,g.BYTE,true,14,w+6);
     }
     resize(){
-        const g=this.gl,scale=Math.min(innerWidth/640,innerHeight/480);
-        this.w=innerWidth/scale;this.h=innerHeight/scale;
-        const ratio=Math.min(devicePixelRatio,Math.sqrt(8400000/(innerWidth*innerHeight)),g.getParameter(g.MAX_RENDERBUFFER_SIZE)/Math.max(innerWidth,innerHeight));
+        const width=this.width=document.documentElement.clientWidth;
+        const height=this.height=document.documentElement.clientHeight;
+        const g=this.gl,scale=Math.min(width/640,height/480);
+        this.w=width/scale;this.h=height/scale;
+        const ratio=Math.min(devicePixelRatio,Math.sqrt(8400000/(width*height)),g.getParameter(g.MAX_RENDERBUFFER_SIZE)/Math.max(width,height));
         this.maxRatio=ratio;
         this.minRatio=Math.min(ratio,Math.max(1/scale,.5));
         this.setResolution(ratio);
@@ -443,7 +445,7 @@ class Scene {
         const w=g.canvas.width,h=g.canvas.height;
         const tw=Math.max(1,Math.round(128*w/this.w)),th=Math.max(1,Math.round(128*h/this.h));
         sky.width=w+tw;sky.height=h+th;
-        const sx=innerWidth/w,sy=innerHeight/h,size=Math.max(1,Math.round(tw/128));
+        const sx=width/w,sy=height/h,size=Math.max(1,Math.round(tw/128));
         sky.style.width=sky.width*sx+'px';sky.style.height=sky.height*sy+'px';
         this.starField={sky,tw,th,sx,sy};
         for(let i=0;i<sky.width;i+=tw)for(let j=0;j<sky.height;j+=th)
@@ -475,8 +477,8 @@ class Scene {
         const g=this.gl;
         this.ratio=ratio;
         this.samples=0;this.period=0;
-        g.canvas.width=Math.max(1,Math.round(innerWidth*ratio));
-        g.canvas.height=Math.max(1,Math.round(innerHeight*ratio));
+        g.canvas.width=Math.max(1,Math.round(this.width*ratio));
+        g.canvas.height=Math.max(1,Math.round(this.height*ratio));
         g.viewport(0,0,g.canvas.width,g.canvas.height);
     }
     monitor(dt){
