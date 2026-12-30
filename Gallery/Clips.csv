@@ -1,0 +1,29 @@
+﻿Clip,First frame,Last frame
+Bark / Back left,81,88
+Bark / Back right,89,96
+Bark / Front left,97,104
+Bark / Front right,105,112
+Chase tail,113,128
+Inflator / Back left,129,133
+Inflator / Back right,134,138
+Inflator / Front left,139,143
+Inflator / Front right,144,148
+Fall / Back left,149,151
+Fall / Back right,152,154
+Fall / Front left,155,157
+Fall / Front right,158,160
+Tumble / Back left,161,181
+Tumble / Back right,182,202
+Tumble / Front left,203,223
+Tumble / Front right,224,244
+Fly,245,257
+Jump / Back left,258,274
+Tail / Back left,275,277
+Jump / Back right,278,294
+Tail / Back right,295,297
+Jump / Front left,298,314
+Tail / Front left,315,317
+Jump / Front right,318,334
+Tail / Front right,335,337
+Sit and scratch,341,371
+Turn,372,375

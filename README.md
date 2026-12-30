@@ -1,0 +1,53 @@
+# POP! The Balloon Dog Puzzle Game Remaster
+
+**[Play Pop! in your browser](https://tantacula.github.io/pop-the-balloon-dog-remaster/)**
+
+This remaster of the 1998 puzzle game features enhanced graphics on Windows.
+The web version includes a level editor and a 3D camera you can rotate.
+
+## Windows
+
+Run **Win/PopWide.exe**. Press F1 to play and F9 to switch graphics. Keep 
+the DLLs, data, audio and MIDI folders with the game. Progress and registration
+settings stay local to each installation.
+
+## Browser and editor
+
+Open **HTML/index.html** in a browser with WebGL 2. Use the arrow keys to
+turn and jump. Press Space to bark. Drag with the left mouse button to rotate
+the camera. Press R to reset the view.
+
+Choose **Level editor** or open **HTML/editor.html**. Download a level as a
+**.poplvl** file and open it from **Choose a level** in the game. On Windows,
+drop it onto **PopWide.exe** or use **Win/Open level.cmd**.
+
+## Guides
+
+- [Windows setup and custom levels](Win/Getting-Started.txt)
+- [Browser controls and level editor](HTML/Controls.txt)
+- [Gameplay comparison with the original](HTML/Original-Comparison.md)
+- [Build and test instructions](wide-src/WEB.md)
+
+## Blender models and gallery
+
+Open [Gallery/Gallery.html](Gallery/Gallery.html) locally to view the game
+animations, compare frames and inspect the Blender models. Git includes
+all 22 source projects and the offline viewer. GitHub Pages serves the
+game and editor only.
+
+After saving a model in Blender, close PopWide and run **.\build-art.cmd**
+from the project root in PowerShell. Wait for **Art ready**, then reload
+the game and gallery with Ctrl+F5. The [build guide](wide-src/WEB.md)
+lists the tools and options. See the [dog animation guide](Gallery/README.txt)
+and [world model guide](Gallery/World/README.txt) for the editable files.
+
+## GitHub Pages
+
+Run **node build.mjs** from this folder with Node.js 24. No package install is
+needed. The generated **dist/index.html** and **dist/editor.html** work under
+a repository subpath and from disk. The site uses only the HTML version.
+
+Pushes to main and pull requests check the build. To publish, choose
+**Settings → Pages → Source → GitHub Actions**, then open **Actions → Build
+and publish the web game → Run workflow** and select **main**.
+[GitHub Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)

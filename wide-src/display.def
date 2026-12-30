@@ -1,0 +1,26 @@
+LIBRARY PopHD
+EXPORTS
+    BitBlt=_Present@36
+    SelectPalette=GDI32.SelectPalette
+    CreatePalette=GDI32.CreatePalette
+    SelectObject=GDI32.SelectObject
+    CreateDIBSection=GDI32.CreateDIBSection
+    SetTextColor=GDI32.SetTextColor
+    DeleteObject=GDI32.DeleteObject
+    RealizePalette=GDI32.RealizePalette
+    SetBkMode=GDI32.SetBkMode
+    CreateCompatibleDC=GDI32.CreateCompatibleDC
+    DeleteDC=GDI32.DeleteDC
+    SetBkColor=GDI32.SetBkColor
+    CreateFontIndirectA=GDI32.CreateFontIndirectA
+    InitMixer=_StartMixer@4 @101
+    Effect=_PlayEffect@8 @102
+    FinishMixer=_StopMixer@0 @103
+    Sprite=_DrawSprite@20 @104
+    RemoveSetting=_FileRemove@8 @105
+    CreateSetting=_FileCreate@36 @106
+    CloseSetting=_FileClose@4 @107
+    GetSetting=_FileGet@24 @108
+    OpenSetting=_FileOpen@20 @109
+    PutSetting=_FilePut@24 @110
+    PrepareLevel=_PrepareLevel@8 @112

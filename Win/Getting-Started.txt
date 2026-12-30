@@ -1,0 +1,32 @@
+Pop! for Windows — Widescreen edition
+
+Run PopWide.exe and press F1 to play. Press F9 to switch between the new
+graphics and the original pixel art. The game starts with the new graphics
+each time you open it.
+
+Custom levels
+
+Drag a single .poplvl file onto PopWide.exe, or run "Open level.cmd" and
+choose a file. Press F1 in the main menu. Try Levels\First flight.poplvl
+for a short example. Hold the Up arrow to finish it.
+
+A custom session contains just the level you opened and the usual ending.
+To return to the campaign, close the game and run PopWide.exe without a
+level file. The game keeps the temporary layout and progress in a separate
+subfolder next to PopWide.exe and removes them on normal exit. Leave
+levels.dat and savegame.dat in place.
+
+To create a level, open HTML\editor.html in a browser. Click Download,
+then open the resulting .poplvl file as described above. Once you have a
+level file, you only need the Win folder to play it.
+
+Game files
+
+Pop.settings stores registration details.
+savegame.dat stores campaign progress.
+Pop.art contains the losslessly compressed graphics. When updating,
+copy Pop.art and PopHD.dll together from the same build.
+PopHD.dll and Wide_8.dll are required to run the game.
+The audio folder contains 25 MP3 sound effects. PopWide loads them once
+at startup. Keep the audio folder and PopFX.dat from the same build together.
+The midi folder contains the music.

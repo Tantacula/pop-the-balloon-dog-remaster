@@ -1,0 +1,125 @@
+Pop! for the web
+
+Open index.html in a browser with WebGL 2. You can play offline without
+installing anything or running a server. To move the game, copy the entire
+HTML folder. Audio starts after the first click or keypress.
+
+Main menu
+
+Click a menu entry or its balloon. You can also press Tab to highlight
+an entry and Enter to select it.
+
+Play Pop!                    Start at level 1
+Jump to your highest level   Go to the furthest level you have unlocked
+Choose a level               Pick an unlocked level or open a custom one
+Level editor                 Open the editor in a new tab
+How to play                  Read the original instructions
+Jokes and riddles            Browse jokes and riddles
+Who made this thing?         View the credits
+Music and sound              Adjust music and sound effects
+Full screen                  Toggle full screen
+
+Controls
+
+Left / Right    Turn the dog
+Up              Jump forward. Hold to keep jumping
+Space           Bark
+Esc             Return to the menu or close settings
+N               Restart the level
+L               Open the level picker
+M               Mute all audio or restore your previous settings
+F               Toggle full screen
+
+Drag with the left mouse button to rotate the camera. On a touchscreen,
+drag with one finger. Press R or Home, double-click, or choose Reset view
+to restore the starting angle. Turns and jumps always follow the dog's
+orientation. Move the pointer to the top edge of the screen to reveal
+the toolbar. On touchscreens, hold the up arrow to keep jumping.
+On slower devices the game may temporarily reduce model detail.
+
+How to play
+
+Reach the second blue balloon with stars. The starting balloon pops after
+your first jump. Yellow balloons sink under the dog's weight. Jump off in
+time and the balloon will float back up. Red balloons pop and launch the
+dog two cells in the direction of the arrow. To teleport, stand on the
+platform with the funnel and press Space to travel to its partner.
+
+A cat attacks when the dog lands on its balloon or one of the four balloons
+directly above, below, left or right of it. Diagonal landings are safe from
+that cat. Bark before you jump. Barking scares away cats, startles porcupines,
+lights matches and angers bees. A porcupine pops its own balloon and the
+four directly adjacent balloons.
+
+Matches can light a firecracker. Landing next to one, even diagonally,
+also lights its fuse. The fuse burns for about five seconds. At the halfway
+point you have about 2.5 seconds left. Just before the explosion, the spark
+turns red at the base of the fuse. The blast covers a 5 × 5 square. Move
+at least three cells away along either axis. Landing directly on the
+firecracker sets it off immediately.
+
+Creating levels
+
+Choose Level editor in the main menu or open editor.html. Click the globe
+in the upper right to choose English, Russian or Auto. Auto selects Russian
+when the browser language is Russian and English otherwise. The browser
+remembers your choice if local storage is available.
+
+New clears the grid. Templates includes a sample and all 87 campaign levels.
+You edit a copy of the selected layout.
+
+Hover over an item or select it to read its description. Open Item guide
+(the question mark on phones) to see all balloons and objects. Select a
+card to use that item on the grid.
+
+Select a balloon and drag across cells to place it. Placing an object
+automatically adds a supporting balloon. Set a direction on the grid for
+the starting balloon and each red balloon. Click again to rotate the arrow.
+The game displays the grid at an angle. Left and right turns are always
+relative to the dog.
+
+Click twice to set both ends of a saw path in the same row or column.
+Press Esc to cancel the first point. Place teleporters in pairs, with a
+maximum of one pair per level.
+
+Right-click or use the eraser to remove the object first, then the balloon.
+Scroll to zoom. To pan, drag with Space held down, use the middle mouse
+button or select Pan view. Press Home to fit the level in the window.
+
+If you run out of space on one side, choose Center level to move the layout
+to the middle of the 50 × 50 grid. To position it yourself, choose Move all
+or press Ctrl+A, then drag with the mouse or your finger. The arrow keys
+move the level one cell at a time. Press Esc to finish. Shift + arrow keys
+also works with other tools selected. Objects and saw paths move with the
+balloons. Ctrl+Z and Ctrl+Y undo and redo changes, including moving or
+replacing the entire layout. A level can contain up to 200 balloons and
+110 objects, including up to 10 saws.
+
+Play opens a test run in a new tab. The editor checks the structure of
+the level. Play through it to check that you can finish it. Before closing
+the editor, click Download or press Ctrl+S. The file name determines the
+level name. Choose Open to load a .poplvl file for further editing.
+
+Playing and sharing levels
+
+Use Choose a level → Open level… or drag a .poplvl file onto the game.
+During play, press L to open the level picker. Download level saves the
+starting layout of the current level. On the toolbar, Edit level (Edit on
+narrow screens) opens that layout in the editor. Press N to restart the
+same level. Completing a custom level leaves campaign progress unchanged.
+On Windows you can also drag the file onto PopWide.exe and press F1 in
+the main menu.
+
+Sound and progress
+
+Open Music and sound in the menu or Sound during play. The game pauses
+while settings are open. Use On and Off to switch music and effects
+independently. The sliders adjust volume from 0 to 100%. Changing the
+effects volume plays a sample bark. Choose Back or press Esc to return.
+
+If local storage is available, the browser remembers your volume settings
+and completed levels. Another browser starts at level 1. Windows saves
+are independent. The recordings in music.js were made from the original
+MIDI files using FluidSynth and the SC-55 sound bank. All 25 MP3 effects
+are embedded in gameData.js. The browser decodes them when sound starts.
+Audio works offline without the Win folder.

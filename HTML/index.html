@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pop! · The Balloon Dog Puzzle Game</title>
+<link rel="stylesheet" href="pop.css">
+<script defer src="gameData.js"></script>
+<script defer src="music.js"></script>
+<script defer src="meshes.js"></script>
+<script defer src="poses.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="sound.js"></script>
+<script defer src="level-file.js"></script>
+<script defer src="puzzle.js"></script>
+<script defer src="pop.js"></script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<canvas id="world" aria-label="Drag with the left mouse button to rotate the camera. Press R to reset the view."></canvas>
+<main id="hud">
+ <img id="credit" alt="Zero Entertainment" hidden>
+ <div id="start" hidden>
+  <button data-menu="play">Play Pop!</button>
+  <button data-menu="resume">Jump to your highest level</button>
+  <button data-menu="levels">Choose a level</button>
+  <button data-menu="editor" title="Open the level editor in a new tab">Level editor</button>
+  <button data-menu="help">How to play</button>
+  <button data-menu="jokes">Jokes and riddles</button>
+  <button data-menu="credits">Who made this thing?</button>
+  <button data-menu="sound" aria-haspopup="dialog">Music and sound</button>
+  <button data-menu="screen">Full screen</button>
+ </div>
+ <button id="panel" hidden aria-label="Continue"><img id="page" alt="Pop!"></button>
+ <section id="mixer" role="dialog" aria-modal="true" aria-label="Music and sound" hidden>
+  <h1>Music &amp; Sound</h1>
+  <div class="channel" id="music">
+   <button role="switch" aria-checked="true" aria-label="Music" title="Toggle music">On</button>
+   <label for="musicLevel">Music</label><output for="musicLevel"></output>
+   <input id="musicLevel" type="range" min="0" max="100" step="1" aria-label="Music volume">
+  </div>
+  <div class="channel" id="effects">
+   <button role="switch" aria-checked="true" aria-label="Sound effects" title="Toggle sound effects">On</button>
+   <label for="effectsLevel">Sound effects</label><output for="effectsLevel"></output>
+   <input id="effectsLevel" type="range" min="0" max="100" step="1" aria-label="Sound effects volume">
+  </div>
+  <button id="mixBack" aria-label="Back" title="Back · Esc"><span>Esc</span>Back</button>
+ </section>
+</main>
+<nav id="toolbar" hidden aria-label="Controls">
+ <button data-key="Escape" id="back" title="Main menu · Esc">Menu</button>
+ <button data-key="KeyL" id="picker" title="Choose a level · L">Levels</button>
+ <button data-key="Edit" id="editLevel" title="Edit the starting layout in a new tab">Edit<span> level</span></button>
+ <button data-key="KeyN" id="again" title="Restart level · N">Restart</button>
+ <button data-key="KeyR" id="reset" title="Reset camera · R or Home">Reset view</button>
+ <button data-key="Sound" id="volume" aria-haspopup="dialog">Sound</button>
+ <button data-key="KeyF" title="Full screen · F" aria-label="Full screen">⛶</button>
+</nav>
+<div id="touch" hidden>
+ <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowRight">→</button><button data-key="Space">Bark!</button>
+</div>
+<dialog id="levels" aria-labelledby="levelTitle">
+ <header><span id="levelTitle">Choose a level</span> <button id="close" aria-label="Close">×</button></header>
+ <div id="customTools">
+  <button id="replayLevel" hidden>Play again</button>
+  <button id="openLevel">Open level…</button>
+  <input id="levelInput" type="file" accept=".poplvl" hidden>
+  <button id="saveLevel" hidden>Download level</button>
+ </div>
+ <p id="fileStatus" role="status"></p>
+ <p id="levelHint" hidden></p>
+ <div id="choices"></div>
+</dialog>
+<div id="notice" role="status">Pop!</div>
+</body></html>

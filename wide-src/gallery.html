@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pop! · Gallery</title>
+<link rel="stylesheet" href="Viewer/viewer.css">
+<link rel="stylesheet" href="Viewer/live.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#343743;--dim:#b3baca;--ink:#f7f7ff;--sun:#ffbf59;--sky:#88e8e4;--panel:#1a1e29}
+body{margin:0;color:var(--ink);font:16px/1.4 "Segoe UI",sans-serif;background:#10121b}
+main{max-width:1530px;padding:24px 4vw;margin:auto}
+header,.row,.tools,.links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{margin-bottom:20px;align-items:baseline}
+h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:-.03em}
+header b{font:bold italic 38px Georgia;color:var(--sun)}
+small,.hint{color:var(--dim);font-size:14px}
+small{margin-left:auto}
+select,button,input,a{font:inherit;color:inherit}
+select,button,input[type=number]{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 13px}
+button,select{cursor:pointer}
+button:hover,a:hover{color:white;border-color:var(--sky)}
+:focus-visible{outline:2px solid var(--sky)}
+input[type=number]{width:89px}#groups{flex:1;min-width:210px;font-weight:600;max-width:360px}
+#caption{color:var(--sky);font:15px Consolas,monospace;margin-left:auto}
+#compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:17px 0}
+figure{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin:0;overflow:hidden}
+figcaption{font-size:15px;font-weight:600;padding:11px 16px}
+figcaption span{float:right;font-weight:400;color:var(--dim)}
+figure:last-child figcaption{color:var(--sun)}
+.stage{height:clamp(275px,44vh,600px);position:relative;overflow:hidden;background:#080b13}
+.stage img{position:absolute;display:block}
+#old,#reference{image-rendering:pixelated}
+#reference{pointer-events:none;opacity:0}
+#overlay{accent-color:var(--sky);width:116px;vertical-align:middle}
+body.check .stage{background:repeating-conic-gradient(#4c5262 0 25%,#333947 0 50%) 0/24px 24px}
+#play{background:var(--sun);color:#251c10;font-weight:700;min-width:100px}
+#scrub{flex:1;accent-color:var(--sun);min-width:90px}
+#strip{display:flex;gap:9px;overflow-x:auto;margin:18px 0 13px;padding:3px 1px 13px;scrollbar-color:#586175 transparent}
+#strip button{flex:none;padding:6px 6px 4px;line-height:1;font-size:13px;font-variant-numeric:tabular-nums;color:var(--dim)}
+#strip img{width:76px;height:60px;object-fit:contain;display:block;margin-bottom:6px}
+#strip .current{color:var(--sun);border-color:var(--sun);background:#342c24}
+.links{border-top:1px solid var(--line);padding-top:16px;min-height:42px}
+a{color:var(--sky);text-underline-offset:4px}p{margin:12px 0}
+@media(max-width:700px){main{padding:10px 12px}.stage{height:32vh}small{display:none}figcaption span{display:none}#caption{margin-left:0}#compare{gap:6px}#strip img{width:54px;height:43px}.tools{gap:7px}.tools button{padding:7px 10px}}
+.rebuild{margin:-6px 0 16px;color:var(--dim);font-size:14px}
+.rebuild summary{cursor:pointer;color:var(--sky);width:fit-content}
+.rebuild code{color:var(--sun);user-select:all;white-space:nowrap}
+.rebuild p{margin:7px 0}
+</style>
+<main>
+<header><b>Pop!</b><h1>Gallery</h1>
+<nav aria-label="View"><button id="modeLive" aria-pressed="false">Game</button><button id="mode2" aria-pressed="true">Frame comparison</button><button id="mode3" aria-pressed="false">Blender models</button></nav>
+<small id="sourceLabel">498 frames · 22 Blender projects</small></header>
+<details class="rebuild" lang="en">
+ <summary>Update animations from Blender</summary>
+ <p>Save your changes in Blender. In PowerShell, run <code>.\build-art.cmd</code> from the project root
+ or <code>..\build-art.cmd</code> from this Gallery folder.</p>
+ <p>Wait for the build to finish, then press Ctrl+F5 to reload. This updates the gallery, browser game and Windows artwork together.
+ <a href="README.txt">Editing guide</a></p>
+</details>
+<section id="live" lang="en" hidden>
+ <div class="liveRow">
+  <select id="animation" aria-label="Animation"></select>
+  <select id="asset" aria-label="Model or pose" hidden></select>
+  <select id="heading" aria-label="Direction">
+   <option value="0">↖ Back left</option><option value="2">↗ Back right</option>
+   <option value="3" selected>↙ Front left</option><option value="1">↘ Front right</option>
+  </select>
+  <div id="angles">
+   <button id="liveHome" title="Reset view (R)">Game view</button>
+   <button id="liveTop">Top</button><button id="liveSide">Side</button>
+  </div>
+ </div>
+ <div id="liveStage">
+  <canvas id="liveModel" aria-label="Real-time game animation. Drag to rotate and scroll to zoom."></canvas>
+  <div id="liveState" role="status">Loading game models…</div>
+  <div id="liveZoom"><button id="zoomOut" aria-label="Zoom out">−</button><output id="magnification">100%</output><button id="zoomIn" aria-label="Zoom in">+</button></div>
+ </div>
+ <div class="liveRow">
+  <button id="earlier" aria-label="Previous frame">←</button>
+  <button id="playLive">Pause</button>
+  <button id="later" aria-label="Next frame">→</button>
+  <input type="range" min="0" max="1" step="any" value="0" id="timeline" aria-label="Animation time">
+  <output id="clock"></output>
+  <select id="rate" aria-label="Speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+ </div>
+ <footer><span>Drag to rotate. Scroll to zoom. Press Space to pause or use ← and → to step through frames.</span>
+ <a href="../HTML/index.html#menu" target="_blank" rel="noopener">Open game ↗</a></footer>
+</section>
+<div id="archive">
+<div class="row"><select id="groups" aria-label="Группа кадров"></select>
+<select id="modelGroups" aria-label="Модель или движение" hidden></select>
+<label id="frameLabel">Кадр <input id="frame" type="number" min="22" max="519" value="411"></label>
+<label><input id="grid" type="checkbox"> Шахматный фон</label>
+<label id="overlayLabel">Наложить оригинал <input id="overlay" type="range" min="0" max="100" step="1" value="0"> <output id="opacity">0%</output></label>
+<output id="caption"></output></div>
+<div id="compare">
+<figure><figcaption>Оригинал <span id="os"></span></figcaption><div class="stage"><img id="old" alt="Исходный кадр"></div></figure>
+<figure><figcaption>PopWide <span id="ns"></span></figcaption><div class="stage"><img id="fresh" alt="Новый кадр"><img id="reference" alt=""></div></figure>
+</div>
+<section id="modelArea" hidden>
+ <div id="viewport" class="stage">
+  <canvas id="model" aria-label="Трёхмерная модель. Потяните для вращения, колесо меняет масштаб."></canvas>
+  <div id="flat" hidden><img alt="Плоская графика"><p>У этого кадра нет 3D-модели</p></div>
+  <div id="modelState" role="status" hidden></div>
+  <div id="zoomButtons">
+   <button id="minus" aria-label="Отдалить">−</button><output id="zoom"></output><button id="plus" aria-label="Приблизить">+</button>
+  </div>
+ </div>
+ <aside id="controls">
+  <div class="fieldset">
+   <h2>Положение камеры</h2>
+   <div class="pair"><button data-angle="front">Спереди</button><button data-angle="top">Сверху</button>
+    <button data-angle="side">Сбоку</button><button data-angle="back">Сзади</button></div>
+   <button id="home">Сбросить вид</button>
+  </div>
+  <div class="fieldset">
+   <h2><label for="parts">Детали модели</label></h2>
+   <select id="parts" aria-label="Деталь модели"></select>
+   <label><input type="checkbox" id="wire"> Показать сетку</label>
+   <label><input type="checkbox" id="spin"> Автовращение</label>
+  </div>
+  <div id="details"><strong id="project"></strong><span id="stats"></span></div>
+ </aside>
+</section>
+<div class="tools">
+<button id="back" title="Предыдущий кадр" aria-label="Предыдущий кадр">←</button>
+<button id="play">Пуск</button>
+<button id="next" title="Следующий кадр" aria-label="Следующий кадр">→</button>
+<input type="range" min="0" value="0" id="scrub" aria-label="Выбор кадра">
+<output id="number"></output>
+<select aria-label="Скорость показа" id="fps"><option value="3">3 кадр/с</option><option value="6" selected>6 кадр/с</option><option value="12">12 кадр/с</option><option value="24">24 кадр/с</option></select>
+</div>
+<div id="strip"></div>
+<div class="links" id="files"></div>
+<p class="hint" id="hint">Пробел запускает и останавливает просмотр. Стрелки переключают кадры. Скорость просмотра можно менять независимо от скорости игры.</p>
+</div>
+</main>
+<script>
+const groups=/*CLIPS*/,galleryFrames=/*FRAMES*/;
+const $=id=>document.getElementById(id);
+let ids=[],ix=0,timer=null,box=[0,0,1,1],viewer=null;
+const file=i=>'World/Frames/'+String(i).padStart(3,'0')+'.png';
+function place(){
+ if(!ids.length||$('compare').hidden||$('archive').hidden)return;
+ const [name,w,h,x,y,a,b]=galleryFrames[ids[ix]];
+ const [u,v,r,d]=box;
+ const area=$('old').parentElement;
+ const k=Math.min(area.clientWidth*.91/(r-u),area.clientHeight*.9/(d-v),9);
+ const left=(area.clientWidth-(u+r)*k)/2,top=(area.clientHeight-(v+d)*k)/2;
+ function set(el,x,y,w,h){
+  Object.assign(el.style,{left:(left+x*k)+'px',top:(top+y*k)+'px',width:w*k+'px',height:h*k+'px'});
+ }
+ set($('old'),-w/2,-h/2,w,h);
+ set($('reference'),-w/2,-h/2,w,h);
+ set($('fresh'),x-w/2,y-h/2,a,b);
+}
+function show(index){
+ ix=(index+ids.length)%ids.length;
+ const id=ids[ix];
+ $('scrub').value=ix;
+ $('number').textContent=(ix+1)+' / '+ids.length;
+ $('files').replaceChildren();
+ if(!timer)history.replaceState(null,'','#'+(viewer?.active?'3d/':'')+id);
+ if(!galleryFrames[id]){viewer.show(id);return}
+ const [name,w,h,x,y,a,b,orig,links]=galleryFrames[id];
+ $('old').src='data:image/png;base64,'+orig;
+ $('reference').src=$('old').src;
+ $('fresh').src=file(id);
+ $('caption').textContent=name;
+ $('frame').value=id;
+ $('os').textContent=(a-2)+' × '+(b-2);
+ $('ns').textContent=(3*(a-2))+' × '+(3*(b-2));
+ const strip=$('strip');
+ [...strip.children].forEach((b,j)=>b.classList.toggle('current',j===ix));
+ const btn=strip.children[ix];
+ if(btn.offsetLeft-strip.offsetLeft<strip.scrollLeft||btn.offsetLeft+btn.offsetWidth-strip.offsetLeft>strip.scrollLeft+strip.clientWidth)
+    strip.scrollLeft=btn.offsetLeft-strip.offsetLeft-strip.clientWidth/2+btn.offsetWidth/2;
+ for(const [path,label] of [[file(id),'Кадр '+id+' · PNG'],...links]){
+   const link=document.createElement('a');link.href=path;link.textContent=label;
+   $('files').append(link);
+ }
+ if(viewer?.active)viewer.show(id);
+ place();
+}
+function pause(){clearInterval(timer);timer=null;$('play').textContent='Пуск'}
+function run(){
+ if(timer){pause();show(ix);return}
+ if(ids.length===1)return;
+ $('play').textContent='Пауза';
+ timer=setInterval(()=>show(ix+1),1000/Number($('fps').value));
+}
+function choose(n,k=0){
+ pause();
+ ids=groups[n][1];
+ $('groups').selectedIndex=n;
+ viewer?.group(n);
+ $('scrub').max=ids.length-1;
+ for(const key of ['next','back','play','scrub'])$(key).disabled=ids.length===1;
+ $('strip').replaceChildren();
+ box=[Infinity,Infinity,-Infinity,-Infinity];
+ ids.forEach((id,j)=>{
+   if(!galleryFrames[id])return;
+   const [label,w,h,x,y,a,b]=galleryFrames[id],u=x-w/2,v=y-h/2;
+   box=[Math.min(box[0],u),Math.min(box[1],v),Math.max(box[2],u+a),Math.max(box[3],v+b)];
+   const btn=document.createElement('button'),img=new Image();
+   img.alt=label;img.src=file(id);btn.append(img,String(id));
+   btn.onclick=()=>{pause();show(j)};
+   $('strip').append(btn);
+ });
+ show(k)
+}
+function jump(id){
+ const n=groups.findIndex(g=>g[1].includes(id));
+ if(n>=0)choose(n,groups[n][1].indexOf(id));else choose(0);
+}
+groups.forEach(([name,list],n)=>$('groups').add(new Option(name+'  ·  '+list.length,n)));
+$('groups').onchange=e=>choose(Number(e.target.value));
+$('play').onclick=run;
+$('fps').onchange=()=>{if(timer){pause();run()}};
+$('scrub').oninput=e=>{pause();show(Number(e.target.value))};
+$('frame').onchange=e=>jump(Number(e.target.value));
+$('grid').onchange=e=>document.body.classList.toggle('check',e.target.checked);
+$('overlay').oninput=e=>{
+ const value=Number(e.target.value);
+ $('reference').style.opacity=value/100;
+ $('opacity').textContent=value+'%';
+};
+$('back').onclick=()=>{pause();show(ix-1)};
+$('next').onclick=()=>{pause();show(ix+1)};
+addEventListener('keydown',e=>{
+ if(globalThis.liveGallery?.active)return;
+ if(['INPUT','SELECT'].includes(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
+ const key={'ArrowRight':'next','ArrowLeft':'back',' ':'play'}[e.key];
+ if(key){e.preventDefault();$(key).click()}
+});
+addEventListener('resize',place);
+const entry=location.hash.slice(1);
+const isLive=hash=>!hash||hash==='live'||hash.startsWith('live/');
+addEventListener('hashchange',()=>{
+ const hash=location.hash.slice(1);
+ if(isLive(hash))globalThis.liveGallery?.open(hash);
+ else if(viewer)viewer.jump(hash);
+ else jump(Number(hash));
+});
+if(!isLive(entry)&&!entry.startsWith('3d/'))jump(Number(entry));
+</script>
+<script src="Viewer/Geometry/catalog.js"></script>
+<script src="Viewer/renderer.js"></script>
+<script src="Viewer/viewer.js"></script>
+<script src="Viewer/live.js"></script>
+</html>
