@@ -227,7 +227,7 @@ With Node.js 24, run the following command from the project root.
 
     node build.mjs
 
-On Windows, `wide-src\build-pages.cmd` runs the same command. The site in `dist` opens from disk and works under a server subpath. Only the browser game and editor go into the site. GitHub Actions builds it on pushes to `main` and on pull requests. Publication runs manually from `main`.
+On Windows, `wide-src\build-pages.cmd` runs the same command. The site in `dist` opens from disk and works under a server subpath. Only the browser game and editor go into the site. GitHub Actions builds and publishes the site on every push to `main`. Pull requests only check the build. You can also run the workflow manually on `main` to republish the site.
 
 Run the release checks from the project root.
 

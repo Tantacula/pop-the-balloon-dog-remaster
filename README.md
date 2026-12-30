@@ -56,7 +56,8 @@ Run **node build.mjs** from this folder with Node.js 24. No package install is
 needed. The generated **dist/index.html** and **dist/editor.html** work under
 a repository subpath and from disk. The site uses only the HTML version.
 
-Pushes to main and pull requests check the build. To publish, choose
-**Settings → Pages → Source → GitHub Actions**, then open **Actions → Build
-and publish the web game → Run workflow** and select **main**.
+Set **Settings → Pages → Source** to **GitHub Actions** once. Each push to
+**main** automatically publishes the game and editor after a successful
+build. Pull requests only check the build. To republish manually, open
+**Actions → Build and publish the web game → Run workflow** and select **main**.
 [GitHub Pages workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
