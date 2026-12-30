@@ -10,7 +10,7 @@ const root = dirname(script);
 const range = (first, last) => Array.from({length: last - first + 1}, (_, i) => first + i);
 export const webFiles = [
   'index.html', 'pop.css', 'pop.js', 'gameData.js', 'music.js', 'meshes.js',
-  'poses.js', 'scene.js', 'sound.js', 'puzzle.js', 'level-file.js', 'Jester.ttf',
+  'poses.js', 'scene.js', 'sound.js', 'puzzle.js', 'controls.js', 'level-file.js', 'Jester.ttf',
   'editor.html', 'editor.css', 'editor-text.js', 'editor.js', 'ui/palette.png',
   ...[68, ...range(401, 410), ...range(503, 505), ...range(514, 519)].map(n => 'ui/' + n + '.png')
 ];

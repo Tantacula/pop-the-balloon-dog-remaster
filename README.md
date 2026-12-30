@@ -13,9 +13,18 @@ settings stay local to each installation.
 
 ## Browser and editor
 
-Open **HTML/index.html** in a browser with WebGL 2. Use the arrow keys to
-turn and jump. Press Space to bark. Drag with the left mouse button to rotate
-the camera. Press R to reset the view.
+Open **HTML/index.html** in a browser with WebGL 2. Tap or click a neighboring
+balloon to turn and jump. Aim near a balloon or farther along a row to jump
+one space in that direction. Hold to keep jumping.
+
+- **Touch** — Slide to adjust your aim and lift to jump. Tap the paw to bark.
+  Use the upper-right stick to rotate the camera, pinch to zoom and tap the
+  curved arrow beside the stick to reset the view.
+- **Mouse** — Right-click to bark. Drag to rotate the camera and scroll to zoom.
+- **Keyboard** — Turn with Left and Right, jump with Up and bark with Space.
+  Press R or Home to reset the camera angle and zoom.
+
+Open **How to play** in the main menu for illustrated controls.
 
 Choose **Level editor** or open **HTML/editor.html**. Download a level as a
 **.poplvl** file and open it from **Choose a level** in the game. On Windows,

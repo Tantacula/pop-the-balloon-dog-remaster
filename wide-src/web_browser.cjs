@@ -52,6 +52,7 @@ async function run(){
     }
     if(process.argv.includes('fullhd'))await screen(1920,1080);
     else await screen(1280,720);
+    if(process.argv.includes('controls'))return require('./test_controls.cjs')({send,js,sleep,screen,shot});
     if(process.argv.includes('pages'))return require('./test_pages.cjs')({send,js,sleep,screen,out});
     if(process.argv.includes('gallery')||process.argv.includes('live')){
         await require('./test_live.cjs')({send,js,sleep,screen,out});

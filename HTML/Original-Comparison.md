@@ -6,6 +6,11 @@ One tick in the original lasts about 66 ms. The browser uses that timing for gam
 
 ## Movement and balloons
 
+The browser also accepts taps and mouse clicks. It translates a direction
+on the screen into up to two ordinary turns followed by a jump. Holding
+repeats jumps in that direction. Camera rotation and zoom change how the
+game reads your aim, while movement and hazards keep their original timing.
+
 | Event | Original behavior reproduced in the browser |
 | --- | --- |
 | Level entrance | The camera starts in place. The dog and starting balloon appear on the first frame. In the default view, the other balloons descend 340 units over 34 intervals spanning 35 frames. In a straight overhead view the board stays still. |

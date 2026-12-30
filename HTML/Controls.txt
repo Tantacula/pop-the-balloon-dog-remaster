@@ -13,28 +13,52 @@ Play Pop!                    Start at level 1
 Jump to your highest level   Go to the furthest level you have unlocked
 Choose a level               Pick an unlocked level or open a custom one
 Level editor                 Open the editor in a new tab
-How to play                  Read the original instructions
+How to play                  View touch, mouse and keyboard instructions
 Jokes and riddles            Browse jokes and riddles
 Who made this thing?         View the credits
 Music and sound              Adjust music and sound effects
 Full screen                  Toggle full screen
 
-Controls
+Jumping with touch or mouse
+
+Tap or click a neighboring balloon. Pop! turns to face it and jumps, even
+if it is behind him. You can also aim near a balloon or farther along a row.
+Pop! jumps one space in the direction you point, following the current
+camera view. Hold to keep jumping in that direction. Release to stop.
+
+A ring shows where Pop! will land. A red X marks a gap. You can still jump
+there, so check your aim before you let go.
+
+Touch
+
+Slide your finger to adjust your aim and lift to jump. Tap the gold paw in
+the lower right to bark. Move the blue stick in the upper right to rotate
+the camera. Pinch or spread two fingers to zoom. Tap the curved arrow next
+to the stick to restore the starting angle and zoom.
+
+Tap the level number to choose a level. The menu in the upper left gives
+you access to restart, the editor, sound, full screen and the main menu.
+
+Mouse
+
+Left-click to jump and right-click to bark. Drag with the left button to
+rotate the camera. Use the wheel to zoom. Move the pointer to the top edge
+to reveal the toolbar. Choose Reset view or double-click the balloon under
+Pop! to restore the starting angle and zoom.
+
+Keyboard
 
 Left / Right    Turn the dog
 Up              Jump forward. Hold to keep jumping
 Space           Bark
+R / Home        Reset the camera angle and zoom
 Esc             Return to the menu or close settings
 N               Restart the level
 L               Open the level picker
 M               Mute all audio or restore your previous settings
 F               Toggle full screen
 
-Drag with the left mouse button to rotate the camera. On a touchscreen,
-drag with one finger. Press R or Home, double-click, or choose Reset view
-to restore the starting angle. Turns and jumps always follow the dog's
-orientation. Move the pointer to the top edge of the screen to reveal
-the toolbar. On touchscreens, hold the up arrow to keep jumping.
+Keyboard turns and jumps always follow the dog's orientation.
 On slower devices the game may temporarily reduce model detail.
 
 How to play
@@ -43,7 +67,7 @@ Reach the second blue balloon with stars. The starting balloon pops after
 your first jump. Yellow balloons sink under the dog's weight. Jump off in
 time and the balloon will float back up. Red balloons pop and launch the
 dog two cells in the direction of the arrow. To teleport, stand on the
-platform with the funnel and press Space to travel to its partner.
+platform with the funnel and bark to travel to its partner.
 
 A cat attacks when the dog lands on its balloon or one of the four balloons
 directly above, below, left or right of it. Diagonal landings are safe from

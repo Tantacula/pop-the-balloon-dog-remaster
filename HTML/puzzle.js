@@ -136,7 +136,7 @@ class Puzzle {
         this.ports.sort((a,b)=>a.u.localeCompare(b.u));
         [this.x,this.y,this.dir]=level.start;
         this.clock=this.idle=0;this.time=0;this.queue=[];
-        this.fx=[];this.remainder=0;this.holdJump=false;
+        this.fx=[];this.remainder=0;this.holdJump=false;this.heldDirection=null;
         this.origin=[this.x,this.y];this.camera=this.origin.slice();
         this.set(arrive?'enter':'idle');
         if(arrive)sound.play('enter');
@@ -155,6 +155,13 @@ class Puzzle {
         else if(this.queue.length<2 && ['turn','jump','bark','launch','enter','contact'].includes(this.state))this.queue.push(action);
     }
     perform(action){
+        // A pointer command occupies one queue slot. Resolve its board
+        // direction at execution time, even after a red balloon redirect.
+        if(Number.isInteger(action)){
+            if(action===this.dir)return this.jump(1);
+            this.queue.unshift(action);
+            action=rules.turns[this.dir][0]===action?'left':'right';
+        }
         if(action==='jump')this.jump(1);
         else if(action==='bark')this.set('bark');
         else{
@@ -470,6 +477,7 @@ class Puzzle {
                 this.nextIdle+=100+(this.number+age*7)%60;
             }
             if(this.queue.length)this.perform(this.queue.shift());
+            else if(this.heldDirection!==null)this.perform(this.heldDirection);
             else if(this.holdJump)this.jump(1);
         }
     }
@@ -489,7 +497,8 @@ class Puzzle {
         }
         if(this.state==='launch')return sample(clips.dog['flg'+this.dir],f);
         if(this.state==='jump')return frames(258+20*m,17,f);
-        if(this.state==='contact'&&(this.queue[0]==='jump'||this.holdJump&&!this.queue.length))
+        const nextAction=this.queue[0]??this.heldDirection??(this.holdJump?'jump':null);
+        if(this.state==='contact'&&(nextAction==='jump'||nextAction===this.dir))
             return [258+20*m+LAND,258+20*m+HOP_START,clamp(f)];
         if(this.state==='fall'){
             const until=this.fallingPose.frames.length;
@@ -511,6 +520,11 @@ class Puzzle {
 }
 
 GAMEDATA.offset[148]=[1,34];
+function tileHeight(tile){
+    if(!tile)return 0;
+    const sag=tile.shaking>0?displacement(rules.sag,rules.sag.length-tile.shaking/FRAME):0;
+    return -sag-tile.sink;
+}
 function drawPuzzle(scene,game){
     const [cx,cy]=game.camera,t=game.clock/FRAME,f=flightPhase(game.state,game.dir,game.time/FRAME);
     const project=o=>boardPoint(o.x-cx,o.y-cy);
@@ -525,10 +539,7 @@ function drawPuzzle(scene,game){
     const descent=entering?Math.max(0,ENTRY-1-f)*10*(scene.lift??1):0;
     const fallScroll=-Math.min(fall,150);
     const riderScroll=fallScroll-exit;
-    const height=tile=>{
-        const sag=tile.shaking>0?displacement(rules.sag,rules.sag.length-tile.shaking/FRAME):0;
-        return -sag-tile.sink;
-    };
+    const height=tileHeight;
     const position=(o,lift=0,scroll=fallScroll-descent)=>{
         const [x,y,z]=project(o);
         // Move each platform and its contents together along screen Y.
@@ -545,7 +556,7 @@ function drawPuzzle(scene,game){
         const pos=position(tile,height(tile),tile===game.tile?riderScroll:undefined);
         const center=scene.project(...pos);
         const reach=o?.type==='bhiv'?(o.state==='angry'?650:390):o?.type==='batt'?425:270;
-        if(Math.abs(center[0])>scene.w/2+reach||Math.abs(center[1])>scene.h/2+reach)continue;
+        if(Math.abs(center[0])>scene.w/(2*(scene.zoom??1))+reach||Math.abs(center[1])>scene.h/(2*(scene.zoom??1))+reach)continue;
         const type=o?.type;
         let id=tile.type==='r'?redBall[tile.d]:tile.type==='g'?392:tile.type==='y'?509:
             tile.type==='e'?sample(clips.endbal.idle,t,true)[0]:376;

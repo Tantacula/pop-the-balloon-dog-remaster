@@ -492,8 +492,10 @@ class Scene {
             if(this.period>=6)this.setResolution(Math.min(this.maxRatio,this.ratio*1.12));
         }else{this.samples=0;this.period=0;}
     }
-    begin(yaw=0,pitch=0,board=false,game=null){
+    begin(yaw=0,pitch=0,board=false,game=null,zoom=1){
         const g=this.gl;
+        this.zoom=board?zoom:1;
+        g.uniform2f(this.U.screen,2*this.zoom/this.w,-2*this.zoom/this.h);
         this.rotation=board?boardRotation(yaw,pitch):identity;
         this.scrollStars(board?yaw:0,board?pitch:0,board?game:null);
         this.lift=board?Math.cos(ELEVATION+pitch)/Math.cos(ELEVATION):0;
@@ -551,7 +553,7 @@ class Scene {
         }
         const center=this.project(x,y,z);
         const radius=Math.max(m[6],m[7])*(opt.scale?Math.max(...opt.scale):1);
-        if(Math.abs(center[0])>this.w/2+radius||Math.abs(center[1])>this.h/2+radius)return;
+        if(Math.abs(center[0])>this.w/(2*this.zoom)+radius||Math.abs(center[1])>this.h/(2*this.zoom)+radius)return;
         if(this.v!==m[0]||this.b!==b[0]){
             this.attribs(m[0],b[0]);this.v=m[0];this.b=b[0];
         }

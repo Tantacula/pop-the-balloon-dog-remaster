@@ -13,11 +13,13 @@
 <script defer src="sound.js"></script>
 <script defer src="level-file.js"></script>
 <script defer src="puzzle.js"></script>
+<script defer src="controls.js"></script>
 <script defer src="pop.js"></script>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<canvas id="world" aria-label="Drag with the left mouse button to rotate the camera. Press R to reset the view."></canvas>
+<canvas id="world" aria-label="Tap or click to jump. Hold to keep jumping. Use the camera stick or drag with the mouse to rotate."></canvas>
+<div id="landing" hidden aria-hidden="true"></div>
 <main id="hud">
  <img id="credit" alt="Zero Entertainment" hidden>
  <div id="start" hidden>
@@ -47,17 +49,61 @@
   <button id="mixBack" aria-label="Back" title="Back · Esc"><span>Esc</span>Back</button>
  </section>
 </main>
+<section id="guide" hidden aria-label="How to play">
+ <div class="guideContent">
+  <div class="guideNav">
+   <div role="group" aria-label="Choose your controls">
+    <button data-guide="touch">Touch</button>
+    <button data-guide="mouse">Mouse</button>
+    <button data-guide="keys">Keyboard</button>
+   </div>
+   <button id="guideBack">Menu</button>
+  </div>
+  <div id="keysGuide" hidden>
+   <img src="ui/401.png" alt="How to play. Press Up to jump, Left or Right to turn, Space to bark, and Esc to exit a level. Reach the star balloon in each of the 87 puzzles.">
+   <p>Hold <b>↑</b> to keep jumping. Press <b>R</b> or <b>Home</b> to reset the view.</p>
+  </div>
+  <div class="guideLesson">
+   <h1>How to play</h1>
+   <div class="guideArt" aria-hidden="true">
+    <i class="guideDog"></i><i class="guideStart"></i><i class="guidePath"></i><i class="guideGoal"></i>
+   </div>
+   <div id="touchGuide" hidden>
+    <p><b>Tap a nearby balloon</b> and <em>Pop!</em> turns and jumps. Slide your finger to aim, then lift to jump.</p>
+    <p><b>Hold</b> to keep jumping in the same direction. Tap the <b>gold paw</b> to bark.</p>
+    <p>Move the <b>blue stick</b> to look around. <b>Pinch</b> to zoom. Tap <b>↺</b> to reset the view.</p>
+    <p>Tap <b>☰</b> to restart or open the menu.</p>
+   </div>
+   <div id="mouseGuide" hidden>
+    <p><b>Click a nearby balloon</b> and <em>Pop!</em> turns and jumps. <b>Hold</b> to keep jumping in that direction.</p>
+    <p><b>Right-click</b> to bark. Scare the cat away before you get too close!</p>
+    <p><b>Drag</b> to rotate the camera. <b>Scroll</b> to zoom. Choose <b>Reset view</b> to restore the camera angle and zoom.</p>
+   </div>
+   <p class="guideTip">Aim near a balloon or toward a distant one to jump <b>one space</b> that way. A <b>gold ring</b> shows your target. A <strong>red X</strong> marks a gap!</p>
+   <p class="guideFinish">Reach the <b>blue star balloon</b> to finish!</p>
+  </div>
+ </div>
+</section>
 <nav id="toolbar" hidden aria-label="Controls">
+ <button id="tools" aria-label="Game menu" aria-controls="commands" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+ <div id="commands">
  <button data-key="Escape" id="back" title="Main menu · Esc">Menu</button>
- <button data-key="KeyL" id="picker" title="Choose a level · L">Levels</button>
  <button data-key="Edit" id="editLevel" title="Edit the starting layout in a new tab">Edit<span> level</span></button>
  <button data-key="KeyN" id="again" title="Restart level · N">Restart</button>
- <button data-key="KeyR" id="reset" title="Reset camera · R or Home">Reset view</button>
  <button data-key="Sound" id="volume" aria-haspopup="dialog">Sound</button>
- <button data-key="KeyF" title="Full screen · F" aria-label="Full screen">⛶</button>
+ <button data-key="KeyF" title="Full screen · F" aria-label="Full screen"><span>⛶</span><span id="fullLabel">Full screen</span></button>
+ </div>
+ <button data-key="KeyL" id="picker" title="Choose a level · L">Levels</button>
+ <button data-key="KeyR" id="reset" title="Reset camera · R or Home" aria-label="Reset view"><span>Reset view</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7h7M3.5 10a9 9 0 1 1 1 7"/></svg></button>
 </nav>
-<div id="touch" hidden>
- <button data-key="ArrowLeft">←</button><button data-key="ArrowUp">↑</button><button data-key="ArrowRight">→</button><button data-key="Space">Bark!</button>
+<div id="touch" hidden role="group" aria-label="Touch controls">
+ <div id="stick" role="group" aria-label="Drag to rotate the camera">
+  <svg viewBox="0 0 80 80" aria-hidden="true"><path d="M35 12l5-5 5 5M35 68l5 5 5-5M12 35l-5 5 5 5M68 35l5 5-5 5"/></svg>
+  <div id="knob"></div>
+ </div>
+ <button data-key="Space" id="bark" aria-label="Bark" title="Bark">
+  <svg viewBox="0 0 48 46" aria-hidden="true"><ellipse cx="9" cy="19" rx="5" ry="7" transform="rotate(-24 9 19)"/><ellipse cx="18" cy="10" rx="5" ry="7" transform="rotate(-9 18 10)"/><ellipse cx="30" cy="10" rx="5" ry="7" transform="rotate(9 30 10)"/><ellipse cx="39" cy="19" rx="5" ry="7" transform="rotate(24 39 19)"/><path d="M24 19C18 19 9 30 9 36c0 10 10 4 15 4s15 6 15-4c0-6-9-17-15-17"/></svg>
+ </button>
 </div>
 <dialog id="levels" aria-labelledby="levelTitle">
  <header><span id="levelTitle">Choose a level</span> <button id="close" aria-label="Close">×</button></header>

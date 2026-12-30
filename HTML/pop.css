@@ -4,7 +4,10 @@
 :root{color-scheme:dark;font:15px "Segoe UI",sans-serif}
 body{margin:0;background:#000;overflow:hidden;user-select:none;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%}
-body.play #world{cursor:grab}body.drag #world{cursor:grabbing}
+body.play #world{cursor:crosshair}body.drag #world{cursor:grabbing}
+#landing{position:fixed;pointer-events:none;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;border:3px solid #fff877;box-shadow:0 0 12px #fff43e, inset 0 0 8px #fff43e;background:#fff57a22}
+#landing.gap{display:grid;place-items:center;border:2px dashed #ff786b;box-shadow:0 0 8px #7f2424;background:#ad1b2338}
+#landing.gap:after{content:'×';font:bold 26px/1 sans-serif;color:#ff786b;text-shadow:0 1px 3px #000}
 button{color:inherit;cursor:pointer;background:none;border:0;padding:0;font:inherit}
 button:focus-visible{outline:2px solid #ffe719}
 #hud{position:absolute;top:50%;left:50%;width:640px;height:480px;pointer-events:none}
@@ -17,13 +20,16 @@ button:focus-visible{outline:2px solid #ffe719}
 #start button:focus-visible{outline-offset:1px;border-radius:20px}
 #page{max-width:621px;max-height:468px;object-fit:contain}
 #page[src^="ui/50"]{filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 4px #000a)}
-#toolbar,#touch{position:fixed;display:flex;max-width:96vw;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border-radius:20px;background:#060813a6;transition:opacity .2s}
-#toolbar{font:17px Jester,serif;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));opacity:.21}
+#toolbar{position:fixed;display:flex;max-width:96vw;flex-wrap:wrap;align-items:center;gap:4px;padding:4px;border-radius:20px;background:#060813a6;transition:opacity .2s;
+    font:17px Jester,serif;right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));opacity:.21}
+#tools,#touch,#reset svg,#fullLabel{display:none}
+#commands{display:contents}
+#editLevel,#again{order:1}#reset{order:2}#volume,#toolbar [data-key=KeyF]{order:3}
 #toolbar:hover,#toolbar:focus-within,body.active #toolbar{opacity:.94}
 body.waiting #toolbar{opacity:.94}
 body.waiting #volume{color:#ffeb18}
 body.intro #toolbar button:not(#volume){display:none}
-body.mixing :is(#start,#panel,#toolbar,#touch){display:none}
+body.mixing :is(#start,#panel,#toolbar,#touch,#guide){display:none}
 #mixer{position:absolute;inset:0;pointer-events:auto;font:23px Jester,serif;color:#27e9f4;text-shadow:0 2px 3px #000}
 #mixer h1{position:absolute;left:105px;top:74px;margin:0;font:34px Jester,serif;color:#ffeb18}
 .channel{position:absolute;left:98px;width:420px;height:74px;padding-left:76px}
@@ -45,10 +51,8 @@ body.mixing :is(#start,#panel,#toolbar,#touch){display:none}
 .channel.muted :is(output,label){color:#a7bac9}
 .channel.muted input{filter:grayscale(.95) brightness(.77)}
 #mixBack{position:absolute;left:98px;top:336px;height:68px;padding-left:76px;padding-right:24px;font-size:25px;color:#ffeb18}
-#toolbar button,#touch button,#close{font-size:16px;padding:7px 12px;border-radius:20px;color:#dcf6ff}
-#toolbar button:hover,#touch button:active,#close:hover{background:#153552;color:#ffef43}
-#touch{width:max-content;bottom:8px;left:50%;transform:translateX(-50%);opacity:.86}
-#touch button{font-size:22px;padding:8px 18px;background:#163352}
+#toolbar button,#close{font-size:16px;padding:7px 12px;border-radius:20px;color:#dcf6ff}
+#toolbar button:hover,#close:hover{background:#153552;color:#ffef43}
 #notice{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;max-width:80%;color:#ffe41c;font:clamp(20px,5vw,60px) Jester,sans-serif}
 #notice.error{font:18px/1.5 "Segoe UI",sans-serif;color:white;user-select:text}
 #levels{font:18px Jester,serif;background:#060d1d;border:1px solid #184967;color:#ffec35;width:min(460px,94vw);max-height:88vh;border-radius:22px;touch-action:pan-y}
@@ -67,5 +71,80 @@ header{font:25px Jester,serif;display:flex;justify-content:space-between;align-i
 #choices button.done{color:#81ff98}
 #choices button.current,#choices button:enabled:hover{background:#fae338;color:#11152b}
 #choices button:disabled{color:#718096;border-color:#1b2b40;cursor:not-allowed}
-@media(pointer:fine){#touch{display:none}}
 @media(max-width:600px){#toolbar button{font-size:12px;padding:6px 4px}#editLevel span{display:none}#choices{grid-template-columns:repeat(7,1fr)}}
+
+/* Leave the middle of the board free for aiming, including in landscape. */
+body.touch{
+    --edge:max(12px,env(safe-area-inset-right));--top:max(10px,env(safe-area-inset-top));
+    --stick:clamp(72px,12vmin,92px);
+}
+body.touch #toolbar{left:max(10px,env(safe-area-inset-left));right:auto;top:var(--top);opacity:1;padding:2px;gap:0;border-radius:25px;background:#071528ed;border:1px solid #275272}
+body.touch #tools,body.touch #reset{display:grid;place-items:center;width:44px;height:44px;padding:0;color:#83ebff}
+body.touch #picker{font-size:15px;min-height:44px;padding:0 12px 0 4px}
+body.touch #commands{display:none;position:absolute;top:calc(100% + 6px);left:0;padding:5px;border:1px solid #275272;border-radius:20px;background:#071528f7;box-shadow:0 6px 22px #000a;max-height:calc(100dvh - var(--top) - 78px);overflow:auto}
+body.touch #toolbar.expanded #commands{display:grid}
+body.touch #commands button{font-size:17px;width:154px;height:43px;text-align:left;padding-left:16px}
+body.touch #commands button:active,body.touch #tools[aria-expanded=true]{background:#143859;color:#ffeb18}
+body.touch #editLevel span,body.touch #fullLabel{display:inline}
+body.touch #commands [data-key=KeyF] span:first-child{display:none}
+body.touch #reset{position:fixed;right:calc(var(--edge) + var(--stick) + 10px);top:var(--top);border-radius:50%;background:#102039e6;border:1px solid #356291}
+body.touch #reset:active{color:#ffeb18;background:#143859}
+body.touch #reset span{display:none}
+#tools svg,body.touch #reset svg,#stick svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+body.touch:not(.mixing) #touch{display:contents}
+#stick,#bark{position:fixed;right:var(--edge);border-radius:50%;box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stick{width:var(--stick);height:var(--stick);top:var(--top);display:grid;place-items:center;border:1px solid #4d86ad;background:radial-gradient(#050f1ba6,#143450e0);box-shadow:inset 0 0 10px #02061c,0 2px 6px #0006;color:#9beaff}
+#stick svg{position:absolute;width:100%;height:100%}
+#knob,#bark{background:radial-gradient(ellipse at 30% 20%,#fff 2%,transparent 16%),radial-gradient(ellipse at 78% 85%,#fffc 0%,transparent 15%),linear-gradient(138deg,#a4f6ff,#2894cd 40%,#0d4c96 60%,#64dbff);box-shadow:inset 0 1px 3px #fff8,0 3px 8px #0009}
+#knob{width:45%;height:45%;border-radius:50%;pointer-events:none}
+#stick.moving{border-color:#ffea57;color:#ffea57}
+#bark{bottom:max(15px,env(safe-area-inset-bottom));width:clamp(64px,11vmin,84px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 29% 21%,#fff 2%,transparent 16%),radial-gradient(ellipse at 79% 83%,#fff9,transparent 16%),linear-gradient(138deg,#fff69a,#ffda39 36%,#ef9204 65%,#ffe472)}
+#bark svg{width:60%;fill:#572909;pointer-events:none}
+#bark:active{transform:scale(.91)}
+
+/* The controls pages use the same lettering and artwork as the original help. */
+#guide{position:fixed;inset:0;display:flex;overflow:auto;touch-action:pan-y;color:#34c1ff;font:clamp(18px,2.65vmin,28px)/1.35 Jester,serif}
+body:has(#guide:not([hidden])){touch-action:pan-y}
+.guideContent{margin:auto;box-sizing:border-box;width:min(93vw,36em);padding:max(12px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom))}
+.guideNav,.guideNav div{display:flex;align-items:center;gap:.45em;justify-content:space-between}
+.guideNav{margin-bottom:1em}
+.guideNav button{font-size:.87em;border-radius:12px;color:#9de8ff;padding:.35em .68em;min-height:42px}
+.guideNav div button{background:linear-gradient(#1b639a,#113964);box-shadow:inset 0 1px 2px #70c4ff,0 3px #052746}
+.guideNav button[aria-pressed=true]{color:#fff427;background:linear-gradient(#32aaee,#1464a4);box-shadow:inset 0 2px 4px #9bddff,0 3px #10436b;text-shadow:1px 1px #082b55}
+.guideNav button:hover,#guideBack:hover{color:white}
+#guideBack{color:#ffe920}
+.guideLesson{display:grid;grid-template-columns:31% 1fr;column-gap:4%;align-items:center}
+.guideLesson h1{grid-column:1/-1;color:#ffec18;font:2.6em/1.1 Jester,serif;margin:0 0 .45em}
+#guide b,#guide strong,#guide em{font:inherit;color:#fff018}
+#guide em{color:#ff922b}#guide strong{color:#ff786b}
+#guide p{margin:0 0 .75em}
+#guide .guideTip,#guide .guideFinish{grid-column:1/-1;text-align:center}
+#guide .guideFinish{margin-bottom:0}
+#keysGuide:not([hidden])+.guideLesson{display:none}
+#keysGuide{text-align:center}
+#keysGuide img{width:100%;max-height:calc(100dvh - 7em);object-fit:contain}
+#keysGuide p{margin:.5em 0 0}
+.guideArt{position:relative;aspect-ratio:1.04}
+.guideArt i:not(.guidePath){position:absolute;background-image:url(ui/palette.png);background-repeat:no-repeat;background-size:400% 500%;aspect-ratio:1}
+.guideDog{width:44%;left:4%;top:9%;z-index:1}
+.guideStart{width:49%;left:0;top:43%;background-position:66.667% 0}
+.guideGoal{width:48%;right:0;top:32%;background-position:33.333% 0}
+.guidePath{position:absolute;top:16%;left:48%;width:30%;height:26%;border:3px dashed #ffed70;border-width:3px 0 0;transform:rotate(20deg);border-radius:50%}
+@media(max-width:660px){
+ #guide{font-size:clamp(16px,4.7vw,21px)}
+ .guideNav,.guideNav div{gap:4px}.guideNav button{font-size:.82em;padding:5px .46em}
+ .guideLesson{grid-template-columns:63% 1fr}
+ .guideLesson h1{grid-column:1;font-size:1.65em;margin:0}
+ .guideLesson>div:not(.guideArt){grid-column:1/-1}
+ #guide .guideTip,#guide .guideFinish{text-align:left}
+ .guideArt{margin-bottom:.5em}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #guide{font-size:clamp(15px,4.1vh,18px)}
+ .guideContent{width:min(92vw,50em)}
+ .guideNav{margin-bottom:.5em}
+ .guideLesson{grid-template-columns:22% 1fr;column-gap:3%}
+ .guideLesson h1{grid-column:1/-1;font-size:1.45em;margin-bottom:.3em}
+ .guideLesson>div:not(.guideArt){grid-column:2}
+ #guide p{margin-bottom:.45em}
+}
