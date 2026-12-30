@@ -72,11 +72,11 @@ patch(0x40ffe5,bytes.fromhex('8b 54 24 24 50 ff 72 14 56')+rel(0x40ffee,0x40d890
 
 campaign='--campaign' in sys.argv
 timing='--timing' in sys.argv or campaign
-# An optional .poplvl command line selects an isolated pair of filenames
-# before the game opens either one. No arguments keeps the original pair.
+# A .poplvl session selects private level, music and save paths.
 for at in [0x23f90,0x23fb0]:
     ordinals(at,[101,102,103,104,112,111 if timing else 0]+([113,0] if campaign else [0]))
 assert out[0x2013c:0x20147]==b'levels.dat\0' and out[0x20154:0x20161]==b'savegame.dat\0'
+assert out[0x20148:0x20152]==b'PopFX.dat\0'  # ResourceNames in custom.cpp
 pe=struct.unpack_from('<I',out,60)[0]
 entry=struct.unpack_from('<I',out,pe+40)[0]
 text=out.index(b'.text\0\0\0')

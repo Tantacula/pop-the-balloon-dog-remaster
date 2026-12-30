@@ -168,7 +168,7 @@ function play(number,keep=false,arrival=false,custom=null){
         if(number===levelCount){audio.music('transtag');page(503);}
         else changeLevel(number+1,true);
     },arrival,custom);
-    const music='balloon'+((number-1)%5);
+    const music=LevelFile.musicKey(custom?.level.music??LevelFile.campaignMusic(number));
     if(audio.track!==music)audio.music(music);
     display('play');
     gameTime=performance.now();
@@ -198,7 +198,7 @@ function drawFinale(){
     drawFinalModels(scene,f);
 }
 function currentLevel(){
-    return game.custom||{level:GAMEDATA.levels[game.number-1],title:'Pop '+game.number};
+    return game.custom||{level:LevelFile.original(game.number),title:'Pop '+game.number};
 }
 function levels(cleared=false){
     releaseJump();

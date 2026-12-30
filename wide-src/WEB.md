@@ -110,21 +110,23 @@ The `record` mode in `playthrough.cjs` searches for routes again and replaces `c
 
 `Win/levels.dat` is an archive with a directory at the end. Its final two 32-bit integers give the directory offset and entry count. The `startgame` entry maps level IDs `l001` through `l087` to a selection of model IDs from `p001` through `p099`. Model and level numbers can differ. Inside each model, `CMod` declares objects and `Brn_` supplies parameters. Two letters encode the first balloon index and two digits encode the second. `webbuild.py` extracts these records into `GAMEDATA.levels` in `HTML/gameData.js`.
 
-The editor and both games exchange one plain text `.poplvl` file per level. It contains only the layout. The file name supplies the level name. The first line is `POP! 1`. Each following line contains one record with single spaces between fields. Use ASCII with LF or CRLF line endings and a maximum file size of 16 KiB. Coordinates are integers from 0 to 49. X increases to the left and Y increases downward.
+The editor and both games exchange one plain text `.poplvl` file per level. The file name supplies the level name. The first line is `POP! 1`. Each following line contains one record with single spaces between fields. Use ASCII with LF or CRLF line endings and a maximum file size of 16 KiB. Coordinates are integers from 0 to 49. X increases to the left and Y increases downward.
 
     POP! 1
+    music 5
     s 6 1 2
     g 5 1
     r 4 1 2
     e 2 1
     g 4 2 tack
 
+- An optional second line `music N` selects track 1 through 5 or 0 for no music. The default is 1. The writer omits the default for compatibility with earlier readers. Campaign copies use the track determined by the level number. Tracks 1 and 4 share the original recording.
 - `s` marks the start and `r` a red balloon. Both take a direction after X and Y. On the editor grid, 0 means up, 1 down, 2 right and 3 left.
 - `e` marks the finish, `y` a yellow balloon and `g` a green balloon. A green balloon may carry one object from `tack`, `kity`, `porc`, `bhiv`, `fire`, `batt`, `matc` or `dflt`.
 - `sawb X Y U V` defines a saw path along one axis. Both endpoints require unoccupied green or yellow balloons.
 - Place exactly one start and one finish. Use either two teleporters or none. Version 1 allows 200 supports and 110 objects, including up to 10 saws.
 
-`HTML/level-file.js` and `wide-src/custom.cpp` validate the same format. The loader accepts layout data only and never runs scripts or MOD commands from the file. Exporting level 79 skips an unused tack at (5,5) with no supporting balloon. The source data stays intact. The editor passes a test copy to a new tab in the fragment of a local URL. This works offline without local storage.
+`HTML/level-file.js` and `wide-src/custom.cpp` validate the same format. The loader accepts layout data and a track number. It never runs scripts or MOD commands from the file. Exporting level 79 skips an unused tack at (5,5) with no supporting balloon. The source data stays intact. The editor passes a test copy to a new tab in the fragment of a local URL. This works offline without local storage.
 
 `PopWide.exe --open` shows a file picker. Given a `.poplvl` path, the loader creates a separate session folder under `Win`. It builds a temporary archive from the local `levels.dat` with only `l001` and `iwin` in the level list. The game then shows the normal ending after the first win. For a custom session the loader sets the archive and save names before entering the main Pop! code. Normal sessions use `levels.dat` and `savegame.dat`.
 
@@ -133,7 +135,7 @@ Run the test build checks in this order.
     .\wide-src\build.cmd --timing
     node wide-src/test_level_format.cjs
     node wide-src/web_browser.cjs editor default
-    python wide-src/test_levels.py custom campaign download
+    python wide-src/test_levels.py custom campaign download silent
 
 The last command runs a copy without MIDI and logs mixer events. The `download` mode reads the last file downloaded by the editor test. Run `node wide-src/web_browser.cjs palette default` to rebuild icons from the 3D models. The editor uses the resulting `HTML/ui/palette.png` without WebGL.
 

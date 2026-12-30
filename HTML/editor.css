@@ -9,7 +9,7 @@ button:hover:enabled,select:hover{background:#203653;border-color:#416285}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--sun);outline-offset:1px}
 button:disabled{opacity:.34;cursor:default}
 button[aria-pressed=true]:enabled{background:#123a4c;border-color:var(--cyan);color:#85f8ff;box-shadow:inset 0 0 12px #00d9ff0e}
-button svg,.language svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+button svg,.language svg,.soundtrack svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 header,nav,footer,.actions,nav>div,h1,#filename{display:flex;align-items:center}
 header{background:#101a30;border-bottom:1px solid var(--stroke);padding:13px 20px;gap:24px;justify-content:space-between}
 h1{gap:16px;margin:0;font-size:18px;letter-spacing:-.3px;white-space:nowrap}
@@ -21,9 +21,12 @@ h1 a{font:34px/1.1 Jester,serif;text-decoration:none;color:var(--sun);text-shado
 #save{color:var(--cyan);border-color:#295566}
 #test{color:#241b0b;background:var(--sun);border-color:transparent;padding:0 20px}
 #test:hover{background:#ffef83}
-.language{position:relative;display:flex}
-.language svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--cyan);stroke-width:1.6}
-#language{padding:0 6px 0 34px;font-size:13px;color:#d5e6f9}
+.soundtrack{display:flex;gap:4px}
+.language,.soundtrack label{position:relative;display:flex}
+.language svg,.soundtrack label svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--cyan);stroke-width:1.6}
+#language,#track{padding:0 6px 0 34px;font-size:13px;color:#d5e6f9}
+#listenTrack{padding:0;width:36px;color:var(--cyan)}
+#listenTrack[aria-pressed=true]{color:var(--sun)}
 main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(242px,21vw,292px) 1fr}
 aside{overflow:auto;scrollbar-width:thin;padding:15px 16px 8px;background:#0e1729;border-right:1px solid var(--stroke)}
 h2{color:#c3d6e9;text-transform:uppercase;letter-spacing:1.4px;font-size:11px;display:flex;align-items:center;justify-content:space-between;margin:20px 0 9px}
@@ -81,8 +84,12 @@ footer{min-height:44px;font-size:13px;border-top:1px solid var(--stroke);color:v
  nav{gap:6px;padding:7px}nav>div+div{padding-left:5px}nav button{padding:0 5px}
  #erase span,#pan span{display:none}header{gap:10px;padding:11px}h1{font-size:16px;gap:9px}
 }
+@media(max-width:1120px){
+ h1{font-size:0;gap:0}
+}
 @media(max-width:980px){
- #filename{width:190px}h1{font-size:0;gap:0}
+ #filename{width:190px}
+ #load span,#save span{display:none}
  nav{gap:3px}nav>div{border:none!important;padding-left:0!important;gap:0}
  #blank svg,#scale{display:none}footer{gap:8px;font-size:12px}#coords{display:none}
  nav button{gap:4px;padding:0 3px;font-size:12px}nav select{max-width:100px}
@@ -97,10 +104,14 @@ footer{min-height:44px;font-size:13px;border-top:1px solid var(--stroke);color:v
  #directions{order:3;display:flex;width:100%}#directions button{flex:1;height:30px}
 }
 @media(max-width:760px){
- header{flex-wrap:wrap;padding:7px 10px;gap:6px}h1 a{font-size:26px}#filename{height:30px;flex:1}
- .actions{order:1;width:100%;gap:5px}.actions button{height:32px;flex:1;font-size:12px;padding:0 6px!important}
+ header{flex-wrap:wrap;padding:6px 10px;gap:6px}h1 a{font-size:26px}#filename{height:30px;flex:1}
+ .soundtrack,.actions{order:1}.actions{flex:1;gap:5px}.actions button{height:32px;flex:1;font-size:12px;padding:0 5px!important}
+ #track{height:32px;padding:0 3px 0 26px;font-size:12px}.soundtrack label svg{width:15px;left:6px}
+ #listenTrack{height:32px;width:32px}
  #language{height:30px;font-size:12px;padding:0 3px 0 27px}.language svg{width:15px;left:7px}
 }
+@media(min-width:500px) and (max-width:760px){#load span,#save span{display:inline}}
+@media(max-width:359px){#test svg{display:none}}
 @media(max-width:620px){
  nav{padding:4px 6px;justify-content:space-between}nav button,nav select{font-size:12px;padding:0 4px;height:28px}
  nav select{max-width:99px}.zoom{margin-left:0}#frame{margin:0}nav button svg{width:16px}

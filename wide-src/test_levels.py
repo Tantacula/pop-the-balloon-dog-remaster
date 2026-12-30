@@ -38,6 +38,8 @@ def run(case):
             if downloaded:
                 source=max((src/'check').glob('levels-*/Редактор 1.poplvl'),key=lambda f:f.stat().st_mtime)
             shutil.copyfile(source,sample)
+            if case=='silent':
+                sample.write_text(sample.read_text().replace('POP! 1\n','POP! 1\nmusic 0\n'))
             args.append(str(sample))
         (root/'replay.txt').write_text('2500 8400 38\n')
         app=TestGame(args,root if not custom else trace)
@@ -59,6 +61,12 @@ def run(case):
             assert h and app.poll() is None
             if custom:
                 archive,=root.glob('L??????/lv')
+                music=next((int(line.split()[1]) for line in sample.read_text().splitlines() if line.startswith('music ')),1)
+                fx=archive.with_name('fx')
+                if music==1:assert not fx.exists()
+                else:
+                    track=f'midi/balloon{music-1}.mid' if music else f'{archive.parent.name}/quiet.mid'
+                    assert fx.read_bytes()==(win/'PopFX.dat').read_bytes().replace(b'midi/balloon0.mid',track.encode())
                 pack=directory(archive.read_bytes())
                 assert pack['startgame'].count(b"'IDNT'")==2
                 assert b'l001' in pack['startgame'] and b'iwin' in pack['startgame']
@@ -93,8 +101,9 @@ def run(case):
             assert (win/'savegame.dat').read_bytes()==(root/'savegame.dat').read_bytes()
             assert not list(root.glob('L??????'))
         assert (win/'levels.dat').read_bytes()==(root/'levels.dat').read_bytes()
+        assert (win/'PopFX.dat').read_bytes()==(root/'PopFX.dat').read_bytes()
 
 if __name__=='__main__':
     for case in sys.argv[1:] or ['custom','campaign']:
-        assert case in ('custom','campaign','download')
+        assert case in ('custom','campaign','download','silent')
         run(case)

@@ -58,9 +58,16 @@ module.exports=async({send,js,sleep,out})=>{
         assert(edit.startsWith(url+'editor.html#custom='));
         await open(edit,"!!document.querySelector('[data-tool=g]') && document.querySelector('#atlas')?.naturalWidth>0");
         assert.equal(await js("document.getElementById('title').value"),'Board 1');
+        await js(`const trackPicker=document.getElementById('track');trackPicker.value='3';
+            trackPicker.dispatchEvent(new Event('change'));
+            document.getElementById('listenTrack').click()`);
+        for(let i=0;i<80&&!await js("typeof MUSIC!=='undefined'");i++)await sleep(100);
+        assert(await js("typeof MUSIC!=='undefined' && !!MUSIC.balloon2"));
         const test=await js("(()=>{let href;window.open=u=>{href=new URL(u,location.href).href};document.getElementById('test').click();return href})()");
+        assert(await js("document.getElementById('listenTrack').getAttribute('aria-pressed')==='false'"));
         assert(test.startsWith(url+'index.html#custom='));
         await open(test,running+"&&game.custom?.title==='Board 1'");
+        assert.equal(await js("audio.track"),'balloon2');
         await js('page(503)');
         await until("mode==='page'&&$('page').naturalWidth>0&&scene.calls>0");
         assert.equal(await js('scene.gl.getError()'),0);

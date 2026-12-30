@@ -16,9 +16,10 @@ level file. The game keeps the temporary layout and progress in a separate
 subfolder next to PopWide.exe and removes them on normal exit. Leave
 levels.dat and savegame.dat in place.
 
-To create a level, open HTML\editor.html in a browser. Click Download,
-then open the resulting .poplvl file as described above. Once you have a
-level file, you only need the Win folder to play it.
+To create a level, open HTML\editor.html in a browser. Select a track
+or No music next to the file name. Click Download, then open the resulting
+.poplvl file as described above. Older levels default to Track 1. Use the
+updated PopHD.dll for levels saved with a different music setting.
 
 Game files
 

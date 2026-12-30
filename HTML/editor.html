@@ -24,14 +24,23 @@
  <symbol id="undoArrow" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h10q7 0 7 8"/></symbol>
  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+ <symbol id="note" viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 10l12-3"/><ellipse cx="5" cy="17.5" rx="3" ry="2.5"/><ellipse cx="17" cy="14.5" rx="3" ry="2.5"/></symbol>
+ <symbol id="listen" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
 </svg>
 <header>
  <h1><a href="index.html#menu" data-hint="openGame" target="_blank" rel="noopener">Pop!</a><span data-text="editor"></span></h1>
  <label id="filename"><input id="title" maxlength="60" data-label="levelName" spellcheck="false"><span>.poplvl</span></label>
+ <div class="soundtrack">
+  <label><svg aria-hidden="true"><use href="#note"/></svg>
+   <select id="track" data-label="music" data-hint="music"></select>
+  </label>
+  <button id="listenTrack"><svg aria-hidden="true"><use href="#listen"/></svg></button>
+ </div>
  <div class="actions">
   <input id="file" type="file" accept=".poplvl" hidden>
-  <button id="load"><svg><use href="#open"/></svg><span data-text="open"></span></button>
-  <button id="save" data-hint="downloadTip"><svg><use href="#down"/></svg><span data-text="download"></span></button>
+  <button id="load" data-label="open" data-hint="open"><svg><use href="#open"/></svg><span data-text="open"></span></button>
+  <button id="save" data-label="download" data-hint="downloadTip"><svg><use href="#down"/></svg><span data-text="download"></span></button>
   <button id="test" data-hint="playTip"><svg><use href="#triangle"/></svg><span data-text="play"></span></button>
  </div>
  <label class="language">

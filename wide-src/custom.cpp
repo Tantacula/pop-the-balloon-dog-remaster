@@ -17,22 +17,27 @@ using std::vector;
 constexpr int side=50, maxTiles=200, maxExtras=110, maxSaws=10;
 struct Tile { string kind,prop; int x,y,dir; };
 struct Saw { int x,y,u,v; };
-struct Board { vector<Tile> tiles; vector<Saw> saws; };
+struct Board { vector<Tile> tiles; vector<Saw> saws; int music=1; };
 void check(bool ok){
     if(!ok)throw std::runtime_error("Invalid .poplvl file. Check the layout in the level editor.");
 }
 Board parse(const string& text){
     Board board;
     bool used[side][side]={},plain[side][side]={},sawAt[side][side]={};
-    int ports=0,extras=0,starts=0,ends=0;
+    int ports=0,extras=0,starts=0,ends=0,row=0;
     check(!text.empty()&&text.size()<=16384);
     for(size_t p=0;p<text.size();){
         const auto end=text.find('\n',p);
         string line=text.substr(p,end-p);
         if(end!=string::npos&&!line.empty()&&line.back()=='\r')line.pop_back();
-        const bool header=p==0;
         p=end==string::npos?text.size():end+1;
-        if(header){check(line=="POP! 1");continue;}
+        ++row;
+        if(row==1){check(line=="POP! 1");continue;}
+        if(row==2&&line.compare(0,6,"music ")==0){
+            check(line.size()==7&&line[6]>='0'&&line[6]<='5');
+            board.music=line[6]-'0';
+            continue;
+        }
         check(!line.empty()&&line.size()<=24&&line.back()!=' ');
         vector<string> tokens;
         for(size_t j=0;j<line.size();){
@@ -169,15 +174,39 @@ string readFile(const wchar_t* path,DWORD limit){
     bytes.resize(got);
     return bytes;
 }
+// The first argument to PrepareLevel points at two adjacent, padded
+// resource names in PopWide. build.py verifies this layout.
+struct ResourceNames { char levels[12],media[12]; };
+string musicPack(string media,int track,const string& folder){
+    // Custom sessions always run l001. Change only its external MIDI
+    // reference, preserving the menu, transitions and directory offsets.
+    const string first="midi/balloon0.mid";
+    const size_t pos=media.find(first);
+    check(pos!=string::npos&&media.find(first,pos+1)==string::npos);
+    // A missing MIDI is supported by the game. The private directory
+    // contains no MIDI files and cannot pick up another installed song.
+    const string target=track?"midi/balloon"+std::to_string(track-1)+".mid":folder+"/quiet.mid";
+    check(target.size()==first.size());
+    media.replace(pos,first.size(),target);
+    return media;
+}
 struct Session {
     wstring dir;
     ~Session(){
         if(dir.empty())return;
         DeleteFileW((dir+L"\\lv").c_str());
         DeleteFileW((dir+L"\\sv").c_str());
+        DeleteFileW((dir+L"\\fx").c_str());
         RemoveDirectoryW(dir.c_str());
     }
-    void start(const wstring& root,const string& pack,char* levels,char* save){
+    void writePack(const wchar_t* file,const string& pack){
+        HANDLE f=CreateFileW((dir+file).c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
+        DWORD wrote=0;
+        bool ok=f!=INVALID_HANDLE_VALUE&&WriteFile(f,pack.data(),pack.size(),&wrote,nullptr)&&wrote==pack.size();
+        if(f!=INVALID_HANDLE_VALUE)CloseHandle(f);
+        if(!ok)throw std::runtime_error("Cannot create the temporary game files.");
+    }
+    void start(const wstring& root,const string& pack,ResourceNames* files,char* save,int music){
         // The DOS-era filenames in the EXE have room for 10 and 12 bytes.
         // A freshly created directory isolates simultaneous games and saves.
         char name[16];
@@ -188,19 +217,19 @@ struct Session {
             if(GetLastError()!=ERROR_ALREADY_EXISTS)break;
         }
         if(dir.empty())throw std::runtime_error("PopWide needs write access to its game folder.");
-        HANDLE f=CreateFileW((dir+L"\\lv").c_str(),GENERIC_WRITE,0,nullptr,CREATE_NEW,FILE_ATTRIBUTE_NORMAL,nullptr);
-        DWORD wrote=0;
-        bool ok=f!=INVALID_HANDLE_VALUE&&WriteFile(f,pack.data(),pack.size(),&wrote,nullptr)&&wrote==pack.size();
-        if(f!=INVALID_HANDLE_VALUE)CloseHandle(f);
-        if(!ok)throw std::runtime_error("Cannot create the temporary level pack.");
-        sprintf_s(levels,11,"%s\\lv",name);
+        writePack(L"\\lv",pack);
+        if(music!=1){
+            writePack(L"\\fx",musicPack(readFile(L"PopFX.dat",16*1024*1024),music,name));
+            sprintf_s(files->media,"%s\\fx",name);
+        }
+        sprintf_s(files->levels,"%s\\lv",name);
         sprintf_s(save,13,"%s\\sv",name);
     }
 } session;
 }
 
 // Called before the original entry point, outside the loader lock.
-extern "C" void WINAPI PrepareLevel(char* levels,char* save){
+extern "C" void WINAPI PrepareLevel(ResourceNames* files,char* save){
     int count=0;
     LPWSTR* args=CommandLineToArgvW(GetCommandLineW(),&count);
     wstring path=count>1?args[1]:L"";
@@ -227,7 +256,7 @@ extern "C" void WINAPI PrepareLevel(char* levels,char* save){
             throw std::runtime_error("Choose a .poplvl file or launch PopWide without arguments.");
         const auto board=parse(readFile(path.c_str(),16384));
         if(!SetCurrentDirectoryW(root.c_str()))throw std::runtime_error("Cannot open the game folder.");
-        session.start(root,makePack(readFile(L"levels.dat",1024*1024),board),levels,save);
+        session.start(root,makePack(readFile(L"levels.dat",1024*1024),board),files,save,board.music);
     }catch(const std::exception& e){
 #ifndef POP_TIMING
         MessageBoxA(nullptr,e.what(),"Pop! - Level",MB_OK|MB_ICONERROR);

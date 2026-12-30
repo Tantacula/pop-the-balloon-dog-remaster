@@ -65,8 +65,14 @@ in the upper right to choose English, Russian or Auto. Auto selects Russian
 when the browser language is Russian and English otherwise. The browser
 remembers your choice if local storage is available.
 
-New clears the grid. Templates includes a sample and all 87 campaign levels.
-You edit a copy of the selected layout.
+New clears the grid and selects Track 1. Templates includes a sample and
+all 87 campaign levels. Each copy keeps the original level's music.
+
+Use the music note next to the file name to choose Track 1–5 or No music.
+Click the headphones to listen and the stop button to end the preview.
+Tracks 1 and 4 use the same recording in the original game. No music leaves
+sound effects on. Play and Download both use the selected track. Older
+.poplvl files without a music setting use Track 1.
 
 Hover over an item or select it to read its description. Open Item guide
 (the question mark on phones) to see all balloons and objects. Select a

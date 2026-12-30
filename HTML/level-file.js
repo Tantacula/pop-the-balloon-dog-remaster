@@ -5,15 +5,21 @@ const LevelFile=(()=>{
     const side=50,maxTiles=200,maxExtras=110,maxSaws=10,maxBytes=16384;
     const objects=['tack','kity','porc','bhiv','fire','batt','matc','dflt'];
     const cell=(x,y)=>x*side+y;
+    // Files use 1..5 for the campaign tracks and 0 for silence.
+    const campaignMusic=number=>1+(number-1)%5;
+    const musicKey=track=>track?'balloon'+(track-1):null;
+    const original=number=>({...GAMEDATA.levels[number-1],music:campaignMusic(number)});
     function parse(text){
         if(text.length>maxBytes||/[^\x20-\x7e\r\n]/.test(text))throw Error('Invalid level file.');
         const lines=text.replaceAll('\r\n','\n').split('\n');
         if(lines.at(-1)==='')lines.pop();
         if(lines.shift()!=='POP! 1')throw Error('Expected a Pop! .poplvl file (version 1).');
+        const hasMusic=/^music [0-5]$/.test(lines[0]),firstRow=hasMusic?3:2;
+        const music=hasMusic?Number(lines.shift().slice(6)):1;
         const tiles=[],extras=[],used=new Map(),saws=[],seen=new Set();
         let start=null,ends=0,ports=0,items=0;
         for(const [i,line] of lines.entries()){
-            const fail=()=>{throw Error('Invalid level data on line '+(i+2)+'.');};
+            const fail=()=>{throw Error('Invalid level data on line '+(i+firstRow)+'.');};
             const [type,...args]=line.split(' ');
             const directed=type==='s'||type==='r',saw=type==='sawb';
             const prop=type==='g'&&args.length===3?args.pop():null;
@@ -43,10 +49,13 @@ const LevelFile=(()=>{
             for(const k of [cell(x,y),cell(u,v)])if(!['g','y'].includes(used.get(k)))
                 throw Error('Both saw endpoints need plain green or yellow balloons.');
         }
-        return {start,tiles,extras:extras.concat(saws)};
+        return {start,tiles,extras:extras.concat(saws),music};
     }
     function encode(level){
         const rows=['POP! 1'],props=new Map(),saws=[];
+        const {music=1}=level;
+        if(!Number.isInteger(music)||music<0||music>5)throw Error('Invalid music track.');
+        if(music!==1)rows.push('music '+music);
         for(const [x,y,t,u,v] of level.extras){
             if(t==='sawb')saws.push([t,x,y,u,v].join(' '));
             else props.set(cell(x,y),t);
@@ -92,5 +101,6 @@ const LevelFile=(()=>{
         const p=new URLSearchParams(hash.slice(1));
         return {level:parse(p.get('custom')),title:name(p.get('title'))};
     }
-    return {side,maxTiles,maxExtras,maxSaws,maxBytes,objects,cell,parse,encode,read,download,link,fromHash,name};
+    return {side,maxTiles,maxExtras,maxSaws,maxBytes,objects,cell,parse,encode,read,download,link,fromHash,name,
+        campaignMusic,musicKey,original};
 })();

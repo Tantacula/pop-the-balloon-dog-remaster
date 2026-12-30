@@ -6,7 +6,17 @@ const valid=GAMEDATA.levels.map(l=>LevelFile.encode(l));
 valid.push(fs.readFileSync(path.resolve(__dirname,'../Win/Levels/First flight.poplvl'),'utf8').replace(/\r?\n/g,'\r\n'));
 const simple='POP! 1\ns 49 49 2\ne 48 49\n';
 valid.push(simple);
+for(let music=0;music<=5;music++){
+    const level={...LevelFile.parse(simple),music};
+    const encoded=LevelFile.encode(level);
+    assert.equal(LevelFile.parse(encoded).music,music);
+    if(music===1)assert.equal(encoded,simple);
+    valid.push(encoded);
+}
+for(const music of [-1,6,'2',null,2.1])assert.throws(()=>LevelFile.encode({...LevelFile.parse(simple),music}));
 const bad=['','POP! 0\n','POP! 1\ns 1 1 0\n','POP! 1\ns 0 0 4\ne 1 0\n',
+    ...['music 6','music -1','music 01','music','music 1 2','music 3\nmusic 2','music x']
+        .map(row=>simple.replace('s 49',row+'\ns 49')),simple+'music 0\n',
     ...['e 3 3','s 4 5 1','g 49 49','g 1 1 dflt','g 1 2 arbitrary','g 1 2\0',
     'g -1 0','g 50 0','y 1 0 kity','r 3 3 4','g 1 0\nsawb 1 0 1 1',
     'g 1 0\ng 2 1\nsawb 1 0 2 1','g 2 3\nsawb 2 3 2 3',
