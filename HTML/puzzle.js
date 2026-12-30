@@ -706,14 +706,17 @@ function drawMenuModels(scene,elapsed,buttons,choosing,view){
         }else scene.draw(big?378:379,(x-320)*s,(y-240)*s,30,{center:true,scale:[size,size,size]});
     }
 }
-function makeTransition(scene,number){
+function makeTransition(scene,number,centerNumber=false){
     const digits=String(number),first=digits.length===1?6:4,cells=[];
     const direction=Math.floor(Math.random()*4),out=Math.floor(Math.random()*4);
     const bands=dir=>dir%2?18:13;
     const band=(dir,r,c)=>clamp([r,c,12-r,17-c][dir],0,bands(dir)-1);
     const columns=Math.max(18,Math.ceil(scene.w/37)+2),rows=Math.max(13,Math.ceil(scene.h/40)+2);
-    for(let r=-Math.ceil((rows-13)/2);r<13+Math.ceil((rows-13)/2);r++){
-        for(let c=-Math.ceil((columns-18)/2);c<18+Math.ceil((columns-18)/2);c++){
+    // The original masks sit up to one cell above and left of center.
+    // Leave room for the incoming wave when shifting the grid on phones.
+    const pad=centerNumber?1:0;
+    for(let r=-Math.ceil((rows-13)/2)-pad;r<13+Math.ceil((rows-13)/2);r++){
+        for(let c=-Math.ceil((columns-18)/2)-pad;c<18+Math.ceil((columns-18)/2);c++){
             const digit=c<first+5?0:1,dx=c-first-5*digit;
             const on=!!GAMEDATA.digits[digits[digit]]?.[r-1]?.[dx];
             const delay=band(direction,r,c)+1+Math.floor(Math.random()*3);
@@ -722,6 +725,14 @@ function makeTransition(scene,number){
             cells.push({on,x:(c-8.5)*37,y:(r-6)*40,delay,end:band(out,r,c),
                 frames,pop:on?clips.wipebal['w01'+color].frames[0]:0});
         }
+    }
+    if(centerNumber){
+        // Use the visible balloons, since 1 has a blank leading column.
+        const visible=cells.filter(cell=>cell.on);
+        const xs=visible.map(cell=>cell.x),ys=visible.map(cell=>cell.y);
+        const cx=(Math.min(...xs)+Math.max(...xs))/2;
+        const cy=(Math.min(...ys)+Math.max(...ys))/2;
+        for(const cell of cells){cell.x-=cx;cell.y-=cy;}
     }
     const clear=bands(direction)+rules.transitionHold;
     return {number,cells,clear,finish:clear+bands(out)+rules.transitionEnd,clearing:false};

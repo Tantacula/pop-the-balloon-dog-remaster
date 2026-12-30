@@ -32,8 +32,9 @@ there, so check your aim before you let go.
 
 Touch
 
-Slide your finger to adjust your aim and lift to jump. Tap the gold paw in
-the lower right to bark. Move the blue stick in the upper right to rotate
+Slide your finger to adjust your aim and lift to jump. Tap the gold button
+with the dog and sound waves in the lower left to bark.
+Move the blue stick in the upper right to rotate
 the camera. Pinch or spread two fingers to zoom. Tap the curved arrow next
 to the stick to restore the starting angle and zoom.
 

@@ -63,7 +63,30 @@ module.exports=async({send,js,sleep,out})=>{
     await tap('[data-menu=help]');await until("!$('touchGuide').hidden && !$('guide').hidden");await capture('guide');
     await tap('#guideBack');await tap('[data-menu=jokes]');await until("slide===402 && $('page').complete");await capture('joke');
     await js('menu()');await tap('[data-menu=play]');await until("mode==='transition'");
+    const checkNumber=async name=>{
+        await js('elapsed=(transition.clear-30)*FRAME');
+        await capture(name);
+        const offset=await js('('+function(){
+            const cells=transition.cells.filter(c=>c.on);
+            return ['x','y'].map(axis=>{
+                const values=cells.map(c=>c[axis]);
+                return (Math.min(...values)+Math.max(...values))/2;
+            });
+        }+')()');
+        assert.deepEqual(offset,[0,0],name);
+    };
+    await checkNumber('number-1');
+    await size(375,667);await checkNumber('number-1-portrait');
+    await js('(()=>{const saved=highest;highest=levelCount;changeLevel(87);highest=saved})()');
+    await checkNumber('number-87-portrait');
+    await size(667,375);await checkNumber('number-87');
+    await js('changeLevel(1)');
     await tap({x:330,y:190});await until("mode==='play' && game.state==='idle'");await capture('game');
+    for(const [w,h] of [[375,667],[667,375]]){
+        await size(w,h);
+        assert(await js("(()=>{const r=$('bark').getBoundingClientRect();return r.left>=0 && r.right<innerWidth/2 && r.top>innerHeight/2 && r.bottom<=innerHeight})()"));
+        await tap('#bark');await until("game.state==='bark'");await until("game.state==='idle'");
+    }
     await tap(await js('jumpTargets(scene,game).choices[2]'));await until('game.x===5 && game.y===1');
     await tap('#tools');await tap('#back');await until("mode==='menu'");
     console.log('Touch menu, rotations, audio, levels, help, jokes and gameplay OK');

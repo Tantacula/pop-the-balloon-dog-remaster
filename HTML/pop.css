@@ -116,14 +116,19 @@ body.touch #reset:active{color:#ffeb18;background:#143859}
 body.touch #reset span{display:none}
 #tools svg,body.touch #reset svg,#stick svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 body.touch:not(.mixing) #touch{display:contents}
-#stick,#bark{position:fixed;right:var(--edge);border-radius:50%;box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stick,#bark{position:fixed;border-radius:50%;box-sizing:border-box;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stick{right:var(--edge)}
+#bark{left:max(12px,env(safe-area-inset-left))}
+@media(max-height:400px){
+ #toolbar.expanded + #touch #bark{visibility:hidden}
+}
 #stick{width:var(--stick);height:var(--stick);top:var(--top);display:grid;place-items:center;border:1px solid #4d86ad;background:radial-gradient(#050f1ba6,#143450e0);box-shadow:inset 0 0 10px #02061c,0 2px 6px #0006;color:#9beaff}
 #stick svg{position:absolute;width:100%;height:100%}
 #knob,#bark{background:radial-gradient(ellipse at 30% 20%,#fff 2%,transparent 16%),radial-gradient(ellipse at 78% 85%,#fffc 0%,transparent 15%),linear-gradient(138deg,#a4f6ff,#2894cd 40%,#0d4c96 60%,#64dbff);box-shadow:inset 0 1px 3px #fff8,0 3px 8px #0009}
 #knob{width:45%;height:45%;border-radius:50%;pointer-events:none}
 #stick.moving{border-color:#ffea57;color:#ffea57}
 #bark{bottom:max(15px,env(safe-area-inset-bottom));width:clamp(64px,11vmin,84px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(ellipse at 29% 21%,#fff 2%,transparent 16%),radial-gradient(ellipse at 79% 83%,#fff9,transparent 16%),linear-gradient(138deg,#fff69a,#ffda39 36%,#ef9204 65%,#ffe472)}
-#bark svg{width:60%;fill:#572909;pointer-events:none}
+#bark svg{width:74%;color:#572909;fill:currentColor;pointer-events:none}
 #bark:active{transform:scale(.91)}
 
 /* The controls pages use the same lettering and artwork as the original help. */

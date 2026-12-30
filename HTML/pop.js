@@ -135,7 +135,7 @@ function changeLevel(number,keep=false){
     releaseJump();
     game=null;
     display('transition');
-    transition=makeTransition(scene,number);
+    transition=makeTransition(scene,number,document.body.classList.contains('touch'));
     audio.music('transtag');
     audio.play('titlein');
 }

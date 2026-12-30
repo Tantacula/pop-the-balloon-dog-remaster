@@ -17,7 +17,8 @@ Open **HTML/index.html** in a browser with WebGL 2. Tap or click a neighboring
 balloon to turn and jump. Aim near a balloon or farther along a row to jump
 one space in that direction. Hold to keep jumping.
 
-- **Touch** — Slide to adjust your aim and lift to jump. Tap the paw to bark.
+- **Touch** — Slide to adjust your aim and lift to jump. Tap the gold button
+  with the dog and sound waves at the bottom left to bark.
   Use the upper-right stick to rotate the camera, pinch to zoom and tap the
   curved arrow beside the stick to reset the view.
 - **Mouse** — Right-click to bark. Drag to rotate the camera and scroll to zoom.
